@@ -35,7 +35,7 @@ interface FinderItem {
   type?: FinderItemType
   /** Kind column text, e.g. "SimpleText text document". Defaults per type. */
   kind?: string
-  /** Size in bytes. Folders show "—". */
+  /** Size in bytes. Folders show "-". */
   size?: number
   /**
    * Last modified. Pass a Date or an ISO string without a time zone
@@ -89,7 +89,7 @@ function toDate(value: Date | string | undefined) {
   return Number.isNaN(d.getTime()) ? null : d
 }
 
-/** "Sat, Oct 23, 1999, 2:32 PM" — Finder's long date format. */
+/** "Sat, Oct 23, 1999, 2:32 PM": Finder's long date format. */
 function formatFinderDate(value: Date | string | undefined) {
   const d = toDate(value)
   if (!d) return null
@@ -254,14 +254,14 @@ const FinderWindowBlock = React.forwardRef<HTMLDivElement, FinderWindowBlockProp
           key: "modified",
           header: "Date Modified",
           width: 176,
-          render: (n) => (n.modifiedText as string | null) ?? "—",
+          render: (n) => (n.modifiedText as string | null) ?? "-",
         })
       cols.push({
         key: "size",
         header: "Size",
         width: 64,
         align: "right",
-        render: (n) => formatFinderSize(n.size as number | undefined) ?? "—",
+        render: (n) => formatFinderSize(n.size as number | undefined) ?? "-",
       })
       if (showKind) cols.push({ key: "kind", header: "Kind", width: 150 })
       return cols

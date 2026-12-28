@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { RetroButton } from "@/registry/new-york/ui/retro-button"
 
 /* ------------------------------------------------------------------ */
-/*  Sad Mac artwork — pixel-grid SVG, no image assets                  */
+/*  Sad Mac artwork: pixel-grid SVG, no image assets                   */
 /* ------------------------------------------------------------------ */
 
 function SadMacArt({ className }: { className?: string }) {

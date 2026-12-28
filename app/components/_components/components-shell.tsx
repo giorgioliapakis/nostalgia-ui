@@ -35,7 +35,7 @@ const MENU_TRIGGER_CLS =
   "bg-transparent border-none cursor-default select-none px-[4px] py-0 outline-none font-[family-name:var(--font-heading)] text-[12px] tracking-[0.42px] leading-[0.98] text-os9-black data-open:bg-os9-azul data-open:text-os9-white"
 
 /* ------------------------------------------------------------------ */
-/*  Sidebar Nav (child component — reads sidebar context)              */
+/*  Sidebar Nav (child component, reads sidebar context)               */
 /* ------------------------------------------------------------------ */
 
 function SidebarNav() {
@@ -171,7 +171,7 @@ function ComponentsMenuBar() {
           "inset 0 1px 0 var(--os9-white), inset 0 -1px 0 var(--os9-gray-700)",
       }}
     >
-      {/* Computer icon — links home */}
+      {/* Computer icon: links home */}
       <Link href="/" className="flex shrink-0 items-center pr-[8px]" aria-label="Home">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
           <rect x="1" y="1" width="12" height="9" rx="0" fill="currentColor" />

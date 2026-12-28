@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "nostalgia-ui — Mac OS 9 components for React"
+export const alt = "nostalgia-ui: Mac OS 9 components for React"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 

@@ -144,7 +144,7 @@ function RetroSheetHeader({
       )}
       {...props}
     >
-      {/* Close box — far left */}
+      {/* Close box: far left */}
       <DialogClosePrimitive
         className="relative size-[13px] shrink-0 cursor-default ml-[3px] outline-none focus-visible:os9-focus-ring"
         aria-label="Close"

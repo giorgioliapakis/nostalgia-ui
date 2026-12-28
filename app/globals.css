@@ -5,7 +5,7 @@
 /*
  * Font stacks are defined directly in @theme (not @theme inline pointing at
  * var(--font-*), which was a self-reference). Keep the :root copies below in
- * sync — components also read var(--font-heading) etc. directly.
+ * sync: components also read var(--font-heading) etc. directly.
  */
 @theme {
   --font-sans: "Geneva", "Verdana", "Helvetica Neue", sans-serif;
@@ -129,28 +129,28 @@
 
 /* ===== Mac OS 9 Utility Classes ===== */
 
-/* Raised bevel — buttons, title bar control boxes, window chrome */
+/* Raised bevel: buttons, title bar control boxes, window chrome */
 @utility os9-raised {
   border: 1px solid var(--os9-black);
   background-color: var(--os9-gray-300);
   box-shadow: var(--os9-shadow-raised);
 }
 
-/* Pressed/active bevel — inverted highlights */
+/* Pressed/active bevel: inverted highlights */
 @utility os9-pressed {
   border: 1px solid var(--os9-black);
   background-color: var(--os9-gray-700);
   box-shadow: var(--os9-shadow-pressed);
 }
 
-/* Inset bevel — text fields, checkboxes, list boxes */
+/* Inset bevel: text fields, checkboxes, list boxes */
 @utility os9-inset {
   border: 1px solid var(--os9-black);
   background-color: var(--os9-white);
   box-shadow: var(--os9-shadow-inset);
 }
 
-/* Window frame — outer shadow + inner bevels */
+/* Window frame: outer shadow + inner bevels */
 @utility os9-window {
   border: 1px solid var(--os9-black);
   background-color: var(--os9-gray-200);

@@ -140,7 +140,7 @@ function RetroDateRangePicker(props: RetroDateRangePickerProps) {
             "select-none"
           )}
         >
-          &ndash;
+          -
         </span>
         <DatePickerInputPrimitive
           end

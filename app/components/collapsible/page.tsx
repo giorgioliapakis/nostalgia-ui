@@ -26,7 +26,7 @@ export default function CollapsiblePreview() {
           <RetroCollapsibleTrigger>System Information</RetroCollapsibleTrigger>
           <RetroCollapsibleContent>
             <p className="pt-1">Mac OS 9.2.2</p>
-            <p>PowerPC G3 &ndash; 400 MHz</p>
+            <p>PowerPC G3, 400 MHz</p>
             <p>Built-in Memory: 256 MB</p>
           </RetroCollapsibleContent>
         </RetroCollapsible>

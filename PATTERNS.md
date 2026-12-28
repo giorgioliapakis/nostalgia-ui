@@ -90,7 +90,7 @@ means modern. `prefers-reduced-motion` always wins.
 |---|---|---|
 | CSS | the transition | `in-data-[flair=classic]:transition-none` (or `steps()` timing) |
 | JS | the choreography | `motionOff(el)` / `getFlair(el)` from retro-motion, checked when it plays |
-| reduced motion | — | `motion-reduce:transition-none`; JS checks `prefersReducedMotion()` |
+| reduced motion | - | `motion-reduce:transition-none`; JS checks `prefersReducedMotion()` |
 
 Some moments are OS 9 itself and play in **both** flairs: the menu blink and the two-frame disclosure triangle.
 
@@ -104,13 +104,13 @@ Some moments are OS 9 itself and play in **both** flairs: the menu blink and the
 | Height morph | accordion, collapsible, tree groups, WindowShade | UI SDK height var, 220ms open / 180ms close, `cubic-bezier(0.23,1,0.32,1)` |
 | Two-frame triangle | disclosure triangles everywhere | `transition-transform duration-[110ms] [transition-timing-function:steps(2,end)]`, both flairs |
 | Sliding pressed slab | segmented control / toggle group, tabs | UI SDK indicator vars (`--segmented-control-indicator-*`, `--active-tab-*`), 180ms |
-| Pop from trigger | popover, hover card, tooltip (Balloon Help) | `origin-(--transform-origin)`, scale .9–.95 + fade, 120–150ms; `data-instant:transition-none` |
+| Pop from trigger | popover, hover card, tooltip (Balloon Help) | `origin-(--transform-origin)`, scale .9-.95 + fade, 120-150ms; `data-instant:transition-none` |
 | Eased fill | progress, slider fill, meters | `transition-[width] 500ms` ease-out-strong; classic jumps |
 | Barber pole | indeterminate progress | 16px seamless stripe tile; modern linear, classic `steps(4)` |
 | Act, then Undo | destructive-but-reversible actions | act at once, toast with an Undo action; no "Are you sure?" |
 
-Timing scale: feedback ≤150ms, entrances 100–240ms, exits faster than entrances. Easing: `ease-out` or
-`cubic-bezier(0.23,1,0.32,1)` for entrances. Scale tweens stay within .9–1.
+Timing scale: feedback ≤150ms, entrances 100-240ms, exits faster than entrances. Easing: `ease-out` or
+`cubic-bezier(0.23,1,0.32,1)` for entrances. Scale tweens stay within .9-1.
 
 ## Ship checklist (every component)
 

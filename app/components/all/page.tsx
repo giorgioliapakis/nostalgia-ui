@@ -160,7 +160,7 @@ import { RetroText } from "@/registry/new-york/ui/retro-typography"
 
 import { NAV_ITEMS, TOTAL_COMPONENTS } from "../_components/nav-data"
 
-// recharts is heavy — load the chart demo on the client only, after the
+// recharts is heavy, so load the chart demo on the client only, after the
 // rest of the page has rendered.
 const ChartDemo = dynamic(() => import("./chart-demo"), {
   ssr: false,
@@ -250,7 +250,7 @@ export default function Home() {
               </p>
               <p className="text-[10px] leading-normal">
                 A shadcn-compatible component registry with {TOTAL_COMPONENTS} Mac OS 9 styled components.
-                Every visual effect is pure CSS — zero image assets.
+                Every visual effect is pure CSS, with zero image assets.
               </p>
               <p className="text-[10px] leading-normal font-mono bg-white border border-[var(--os9-black)] p-2">
                 npx shadcn@latest add https://nostalgia-ui.com/r/retro-button.json
@@ -788,7 +788,7 @@ export default function Home() {
                     <RetroDialogDescription>
                       Welcome to the nostalgia-ui dialog component.
                     </RetroDialogDescription>
-                    <p className="text-[10px]">Mac OS 9.2.2 — Built-in Memory: 256 MB</p>
+                    <p className="text-[10px]">Mac OS 9.2.2, Built-in Memory: 256 MB</p>
                   </div>
                   <RetroDialogFooter className="p-4">
                     <RetroDialogClose render={<RetroButton variant="primary" />}>OK</RetroDialogClose>
@@ -848,7 +848,7 @@ export default function Home() {
                     </RetroDrawerDescription>
                   </RetroDrawerHeader>
                   <div className="p-4">
-                    <p className="text-[10px]">Processor: PowerPC G3 — Memory: 256 MB</p>
+                    <p className="text-[10px]">Processor: PowerPC G3, Memory: 256 MB</p>
                   </div>
                   <RetroDrawerFooter>
                     <RetroDrawerClose render={<RetroButton />}>Done</RetroDrawerClose>

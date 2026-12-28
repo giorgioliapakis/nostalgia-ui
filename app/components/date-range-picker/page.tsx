@@ -19,7 +19,7 @@ export default function DateRangePickerPreview() {
         <RetroDateRangePicker value={range} onChange={setRange} />
         <p className="mt-2 text-[10px] text-os9-gray-700">
           {range?.from
-            ? `${range.from.toLocaleDateString()} – ${range.to?.toLocaleDateString() ?? "…"}`
+            ? `${range.from.toLocaleDateString()} to ${range.to?.toLocaleDateString() ?? "…"}`
             : "No range selected"}
         </p>
       </section>

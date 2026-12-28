@@ -35,7 +35,7 @@ export default function ComponentsOverview() {
           <p className="font-[family-name:var(--font-sans)] text-[11px] leading-[1.5] text-os9-black">
             {TOTAL_COMPONENTS} Mac OS 9 styled components built with UI SDK and Tailwind CSS.
             Each component is a drop-in replacement installable via the shadcn
-            CLI. Zero image assets — every bevel, stripe, and shadow is pure
+            CLI. Zero image assets: every bevel, stripe, and shadow is pure
             CSS.
           </p>
         </div>
@@ -127,7 +127,7 @@ export default function ComponentsOverview() {
       <section className="max-w-[640px] mb-8">
         <h2 className="os9-heading text-[13px] mb-3">Usage</h2>
         <p className="font-[family-name:var(--font-sans)] text-[11px] leading-[1.5] text-os9-black mb-3">
-          Import and use components just like shadcn/ui — same API patterns,
+          Import and use components just like shadcn/ui: same API patterns,
           same <code className="font-mono">className</code> prop, same
           composability:
         </p>

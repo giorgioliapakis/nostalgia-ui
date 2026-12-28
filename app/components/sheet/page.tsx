@@ -132,7 +132,7 @@ export default function SheetPreview() {
             </RetroSheetHeader>
             <div className="px-[16px] py-[16px]">
               <RetroSheetDescription>
-                Macintosh HD &mdash; 20 GB capacity, 8.4 GB available.
+                Macintosh HD: 20 GB capacity, 8.4 GB available.
               </RetroSheetDescription>
               <div className="flex items-center gap-4 mt-2">
                 <div className="flex-1 h-[12px] border border-os9-black bg-os9-white">

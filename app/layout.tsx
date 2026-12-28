@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "nostalgia-ui",
-    template: "%s — nostalgia-ui",
+    template: "%s | nostalgia-ui",
   },
   description: DESCRIPTION,
   applicationName: "nostalgia-ui",

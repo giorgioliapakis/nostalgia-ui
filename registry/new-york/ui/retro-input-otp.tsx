@@ -113,7 +113,7 @@ function RetroInputOTPSeparator({ className, ...props }: RetroInputOTPSeparatorP
       )}
       {...props}
     >
-      &ndash;
+      -
     </OTPInputSeparatorPrimitive>
   )
 }

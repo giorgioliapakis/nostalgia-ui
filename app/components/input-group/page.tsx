@@ -132,7 +132,7 @@ export default function InputGroupPage() {
             <RetroInputGroupAddon align="block-start" className="border-b">
               <RetroIconDocument size="sm" />
               <RetroInputGroupText className="font-bold">
-                SimpleText — Read Me
+                SimpleText: Read Me
               </RetroInputGroupText>
             </RetroInputGroupAddon>
             <RetroInputGroupTextarea

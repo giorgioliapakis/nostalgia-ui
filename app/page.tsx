@@ -5,7 +5,7 @@ import { TOTAL_COMPONENTS } from "./components/_components/nav-data"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "nostalgia-ui — Mac OS 9 components for React",
+    absolute: "nostalgia-ui: Mac OS 9 components for React",
   },
   description:
     `${TOTAL_COMPONENTS} Mac OS 9 components for React, installable with the shadcn CLI. Built with Tailwind CSS v4 and UI SDK. Zero image assets.`,

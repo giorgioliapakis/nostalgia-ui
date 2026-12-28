@@ -86,13 +86,13 @@ export default function Layout({ children }) {
           Injected Utility Classes
         </h2>
         <div className="space-y-1 text-[9px] font-[family-name:var(--font-mono)]">
-          <p>.os9-raised &mdash; Raised bevel button/panel</p>
-          <p>.os9-pressed &mdash; Pressed/active bevel</p>
-          <p>.os9-inset &mdash; Inset content area</p>
-          <p>.os9-window &mdash; Window container with drop shadow</p>
-          <p>.os9-stripes &mdash; Title bar stripe pattern</p>
-          <p>.os9-focus-ring &mdash; Focus ring outline</p>
-          <p>.os9-heading &mdash; Heading typography</p>
+          <p>.os9-raised: Raised bevel button/panel</p>
+          <p>.os9-pressed: Pressed/active bevel</p>
+          <p>.os9-inset: Inset content area</p>
+          <p>.os9-window: Window container with drop shadow</p>
+          <p>.os9-stripes: Title bar stripe pattern</p>
+          <p>.os9-focus-ring: Focus ring outline</p>
+          <p>.os9-heading: Heading typography</p>
         </div>
       </section>
 

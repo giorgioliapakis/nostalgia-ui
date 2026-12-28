@@ -82,13 +82,13 @@ export default function SidebarPreview() {
         <h2 className="os9-heading text-[14px] mb-4">Features</h2>
         <ul className="list-none p-0 m-0 flex flex-col gap-1">
           {[
-            "Fixed to viewport — sidebar stays pinned while content scrolls",
-            "Independent scroll — sidebar content scrolls separately",
-            "Collapse to icons — toggle with button or Cmd+B / Ctrl+B",
-            "Mobile sheet — renders as a slide-in overlay on small screens",
-            "OS9 bevels — authentic Mac OS 9 border styling",
-            "Grouped navigation — organize items with labels",
-            "Active state — azul highlight for the current item",
+            "Fixed to viewport: sidebar stays pinned while content scrolls",
+            "Independent scroll: sidebar content scrolls separately",
+            "Collapse to icons: toggle with button or Cmd+B / Ctrl+B",
+            "Mobile sheet: renders as a slide-in overlay on small screens",
+            "OS9 bevels: authentic Mac OS 9 border styling",
+            "Grouped navigation: organize items with labels",
+            "Active state: azul highlight for the current item",
           ].map((feature) => (
             <li
               key={feature}

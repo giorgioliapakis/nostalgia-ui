@@ -22,7 +22,7 @@ import { RetroProgress } from "@/registry/new-york/ui/retro-progress"
 
 interface BootScreenBlockProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
-  /** Controlled progress 0–100. Ignored when `autoPlay` is set. */
+  /** Controlled progress 0-100. Ignored when `autoPlay` is set. */
   progress?: number
   /** Animate from 0 to 100 on mount, then call `onComplete`. */
   autoPlay?: boolean

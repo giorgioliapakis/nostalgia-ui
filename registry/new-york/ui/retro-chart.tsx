@@ -76,7 +76,7 @@ function RetroChartContainer({
           "flex aspect-video justify-center",
           "border border-os9-black bg-os9-gray-200",
           "shadow-[inset_1px_1px_0_var(--os9-white),inset_-1px_-1px_0_var(--os9-gray-700)]",
-          /* Recharts overrides — OS9 axis text: Geneva 9px, gray-700 */
+          /* Recharts overrides for OS9 axis text: Geneva 9px, gray-700 */
           "font-[family-name:var(--os9-font-sans)] text-[9px]",
           "[&_.recharts-cartesian-axis-tick_text]:fill-[var(--os9-gray-700)]",
           "[&_.recharts-cartesian-axis-tick_text]:font-[family-name:var(--os9-font-sans)]",

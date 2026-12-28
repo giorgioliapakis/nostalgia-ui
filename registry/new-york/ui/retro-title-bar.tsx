@@ -160,7 +160,7 @@ function RetroTitleBar(
       )}
       {...props}
     >
-      {/* Close box — far left */}
+      {/* Close box: far left */}
       <ControlBox
         variant="close"
         active={active}
@@ -187,7 +187,7 @@ function RetroTitleBar(
 
         <StripeRegion active={active} />
 
-        {/* Zoom box — sits next to right stripe region */}
+        {/* Zoom box: sits next to right stripe region */}
         <ControlBox
           variant="zoom"
           active={active}
@@ -196,7 +196,7 @@ function RetroTitleBar(
         />
       </div>
 
-      {/* Collapse box — far right */}
+      {/* Collapse box: far right */}
       <ControlBox
         variant="collapse"
         active={active}

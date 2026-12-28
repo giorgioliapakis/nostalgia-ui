@@ -32,7 +32,7 @@ export default function DialogPreview() {
             </RetroDialogHeader>
             <div className="p-4">
               <RetroDialogDescription>
-                Mac OS 9.2.2 &mdash; Built-in Memory: 256 MB. Virtual Memory is
+                Mac OS 9.2.2, Built-in Memory: 256 MB. Virtual Memory is
                 on. Largest Unused Block: 180 MB.
               </RetroDialogDescription>
               <RetroDialogFooter className="mt-4">

@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/*  Block data — single source of truth for the /blocks index, sidebar, */
+/*  Block data: single source of truth for the /blocks index, sidebar,  */
 /*  and sitemap. Every entry must have app/blocks/<slug>/page.tsx and   */
 /*  registry/new-york/blocks/<slug>.tsx.                                */
 /* ------------------------------------------------------------------ */

@@ -22,7 +22,7 @@ export default function DatePickerPreview() {
         10/16/2026) and press Return, or click the calendar button.
       </p>
 
-      {/* Single date picker — controlled */}
+      {/* Single date picker: controlled */}
       <section className="mb-8">
         <h2 className="os9-heading text-[14px] mb-4">Single Date (Controlled)</h2>
         <RetroDatePicker value={date} onChange={setDate} />
@@ -31,13 +31,13 @@ export default function DatePickerPreview() {
         </p>
       </section>
 
-      {/* Single date picker — uncontrolled */}
+      {/* Single date picker: uncontrolled */}
       <section className="mb-8">
         <h2 className="os9-heading text-[14px] mb-4">Single Date (Uncontrolled)</h2>
         <RetroDatePicker />
       </section>
 
-      {/* Single date picker — disabled */}
+      {/* Single date picker: disabled */}
       <section className="mb-8">
         <h2 className="os9-heading text-[14px] mb-4">Disabled</h2>
         <RetroDatePicker disabled />
@@ -49,12 +49,12 @@ export default function DatePickerPreview() {
         <RetroDateRangePicker value={range} onChange={setRange} />
         <p className="text-os9-gray-700 text-[9px] mt-2">
           From: {range?.from ? range.from.toLocaleDateString() : "None"}
-          {" — "}
+          {", "}
           To: {range?.to ? range.to.toLocaleDateString() : "None"}
         </p>
       </section>
 
-      {/* Date range picker — disabled */}
+      {/* Date range picker: disabled */}
       <section className="mb-8">
         <h2 className="os9-heading text-[14px] mb-4">Date Range (Disabled)</h2>
         <RetroDateRangePicker disabled />

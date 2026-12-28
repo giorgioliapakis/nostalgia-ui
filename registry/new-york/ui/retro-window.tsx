@@ -102,7 +102,7 @@ function SizeBox({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) 
         className="absolute left-0 top-0"
         aria-hidden="true"
       >
-        {/* Two overlapping squares — the Platinum grow box */}
+        {/* Two overlapping squares: the Platinum grow box */}
         <rect x="2.5" y="2.5" width="5" height="5" fill="var(--os9-gray-300)" stroke="var(--os9-gray-700)" />
         <rect x="4.5" y="4.5" width="6" height="6" fill="var(--os9-gray-300)" stroke="var(--os9-gray-700)" />
         <path d="M5 10V5H10" fill="none" stroke="var(--os9-white)" />

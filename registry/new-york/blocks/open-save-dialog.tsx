@@ -97,7 +97,7 @@ interface OpenSaveDialogBlockProps
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-/** "Oct 23, 1999, 2:32 PM" — medium date used in the file list. */
+/** "Oct 23, 1999, 2:32 PM": medium date used in the file list. */
 function formatShortDate(value: Date | string | undefined) {
   if (!value) return null
   const d = typeof value === "string" ? new Date(value) : value
@@ -257,7 +257,7 @@ const OpenSaveDialogBlock = React.forwardRef<HTMLDivElement, OpenSaveDialogBlock
           key: "modified",
           header: "Date Modified",
           width: "minmax(0,170px)",
-          render: (n) => (n.modifiedText as string | null) ?? "—",
+          render: (n) => (n.modifiedText as string | null) ?? "-",
         },
       ],
       []

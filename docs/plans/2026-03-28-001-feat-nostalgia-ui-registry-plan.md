@@ -51,10 +51,10 @@ There is no shadcn-compatible Mac OS 9 / retro design system. The Figma kit exis
    - `clientLanguages`: `"typescript"`
 3. **If the response says "design was too large"**, you'll get sparse metadata with child node IDs. Drill into specific sub-nodes by calling `get_design_context` again with the child `nodeId`.
 4. **From the response, extract:**
-   - The **screenshot** (output_image) — use as the visual target for your CSS implementation
-   - The **style metadata** at the bottom — exact hex colors, font specs, effect definitions
-   - The **code output** — reference for spacing values, sizing, and layout structure
-   - **Ignore** the `const img*` asset URLs — they expire in 7 days and must NOT be used in components
+   - The **screenshot** (output_image): use as the visual target for your CSS implementation
+   - The **style metadata** at the bottom: exact hex colors, font specs, effect definitions
+   - The **code output**: reference for spacing values, sizing, and layout structure
+   - **Ignore** the `const img*` asset URLs: they expire in 7 days and must NOT be used in components
 5. **Translate to CSS:** Convert all visual details into Tailwind classes and CSS custom properties. Every visual effect must be achievable with `border`, `box-shadow`, `background`, `linear-gradient`, or inline SVG.
 
 **Example MCP call for implementing the Checkbox:**
@@ -808,10 +808,10 @@ This section ensures any agent session can pick up implementation without contex
 
 ### Before Starting Work
 
-1. **Read this plan** in full — it contains all design tokens, architecture decisions, and Figma references
-2. **Check progress** — look at which Implementation Units have `[x]` vs `[ ]` checkboxes
-3. **Check project state** — run `ls` on the project root to see what's been scaffolded
-4. **Resume from the first unchecked unit** — units are dependency-ordered, work top to bottom
+1. **Read this plan** in full: it contains all design tokens, architecture decisions, and Figma references
+2. **Check progress**: look at which Implementation Units have `[x]` vs `[ ]` checkboxes
+3. **Check project state**: run `ls` on the project root to see what's been scaffolded
+4. **Resume from the first unchecked unit**: units are dependency-ordered, work top to bottom
 
 ### Per-Component Implementation Workflow
 
@@ -822,14 +822,14 @@ For each component unit (Units 3-13), follow this exact workflow:
 3. **Follow shadcn component patterns:**
    - Import `React`, `cva`, `cn` from `@/lib/utils`
    - Import Radix primitive if applicable (Checkbox, Radio, Select, Tabs, Slider, MenuBar)
-   - Define variants with `cva()` — always include `variant`, `size` where applicable
+   - Define variants with `cva()`: always include `variant`, `size` where applicable
    - Use `React.forwardRef` and extend the appropriate HTML/Radix element attributes
    - Accept and merge `className` prop via `cn()`
-4. **Style with OS9 design tokens** — use the CSS variables defined in Unit 2 (`var(--os9-*)`) and the utility classes (`os9-raised`, `os9-inset`, etc.)
-5. **Add to registry.json** — add the item with `name`, `type: "registry:ui"`, `title`, `description`, `dependencies` (npm packages like Radix), `registryDependencies` (other registry items), and `files` array
+4. **Style with OS9 design tokens**: use the CSS variables defined in Unit 2 (`var(--os9-*)`) and the utility classes (`os9-raised`, `os9-inset`, etc.)
+5. **Add to registry.json**: add the item with `name`, `type: "registry:ui"`, `title`, `description`, `dependencies` (npm packages like Radix), `registryDependencies` (other registry items), and `files` array
 6. **Create a preview page** at `app/preview/{name}/page.tsx` showing all variants
-7. **Verify** — run `pnpm dev`, check the preview page renders correctly, compare visually with the Figma screenshot
-8. **Mark the unit as complete** — update the checkbox in this plan from `[ ]` to `[x]`
+7. **Verify**: run `pnpm dev`, check the preview page renders correctly, compare visually with the Figma screenshot
+8. **Mark the unit as complete**: update the checkbox in this plan from `[ ]` to `[x]`
 
 ### Key npm Dependencies Per Component
 

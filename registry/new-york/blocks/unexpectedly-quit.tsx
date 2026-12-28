@@ -15,8 +15,8 @@ type UnexpectedlyQuitVariant = "quit" | "system-error"
 interface UnexpectedlyQuitBlockProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   /**
-   * "quit" — the application unexpectedly quit (Stop icon, OK button).
-   * "system-error" — "Sorry, a system error occurred." (bomb, Restart button).
+   * "quit": the application unexpectedly quit (Stop icon, OK button).
+   * "system-error": "Sorry, a system error occurred." (bomb, Restart button).
    */
   variant?: UnexpectedlyQuitVariant
   /** Name of the application that crashed. */

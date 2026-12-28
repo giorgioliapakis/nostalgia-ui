@@ -107,7 +107,7 @@ const DEMO_SCRIPTS: Script[] = [
       { kind: "pause", ms: 600 },
       {
         kind: "text",
-        text: "Here's a short Read Me you can paste into SimpleText:\n\n```\nREAD ME — Kaleidoscope Schemes\n\n1. Drag the schemes onto the Kaleidoscope folder.\n2. Restart your Macintosh.\n3. Choose a scheme in the Kaleidoscope control panel.\n```\n\nKeep it under 32K so SimpleText can open it.",
+        text: "Here's a short Read Me you can paste into SimpleText:\n\n```\nREAD ME: Kaleidoscope Schemes\n\n1. Drag the schemes onto the Kaleidoscope folder.\n2. Restart your Macintosh.\n3. Choose a scheme in the Kaleidoscope control panel.\n```\n\nKeep it under 32K so SimpleText can open it.",
       },
     ],
   },

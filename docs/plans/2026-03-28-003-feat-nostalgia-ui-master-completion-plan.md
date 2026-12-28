@@ -1,12 +1,12 @@
 ---
-title: "feat: nostalgia-ui master completion plan — full design system"
+title: "feat: nostalgia-ui master completion plan: full design system"
 type: feat
 status: completed
 date: 2026-03-28
 origin: docs/plans/2026-03-28-002-feat-nostalgia-ui-complete-suite-plan.md
 ---
 
-# feat: nostalgia-ui master completion plan — full design system
+# feat: nostalgia-ui master completion plan: full design system
 
 ## Overview
 
@@ -212,34 +212,34 @@ Utility classes (defined in globals.css):
 | Component | Node ID | Key Sub-nodes |
 |---|---|---|
 | Buttons | `68:101077` | Text: `45:185859`, Icon: `60:133050` |
-| Title Bar | `68:98697` | — |
-| Window Frame | `68:97933` | — |
-| Window (composed) | `69:130300` | — |
+| Title Bar | `68:98697` | - |
+| Window Frame | `68:97933` | - |
+| Window (composed) | `69:130300` | - |
 | Checkbox | `68:110082` | Atom: `58:67488`, `58:67552` |
 | Radio Button | `68:111221` | Atom: `66:95628`, `66:96157` |
 | Text Field | `68:128028` | Atom: `60:134020`, `60:134022`, `60:134026` |
 | Tabs | `68:99467` | Atom: `19:12920`, Molecule: `66:98717` |
-| Dropdown | `69:110626` | — |
+| Dropdown | `69:110626` | - |
 | Dropdown Menu | `69:105642` | Default: `53:50342`, Small: `56:136918` |
-| Progress Bar | `68:103634` | — |
-| Slider | `69:113985` | — |
+| Progress Bar | `68:103634` | - |
+| Slider | `69:113985` | - |
 | Scrollbar | `69:125817` | V: `63:115437`, H: `63:116188`, Size box: `63:125401` |
-| Menu Bar | `68:129309` | — |
-| Control Strip | `68:120833` | — |
+| Menu Bar | `68:129309` | - |
+| Control Strip | `68:120833` | - |
 | List Items | `68:130074` | Menu: `49:36950`, List: `51:22274`, Control: `56:60150` |
 | Column List Header | `69:115439` | Atom: `63:98079` |
-| Folder List | `69:117834` | — |
-| Folder Tag | `69:117027` | — |
+| Folder List | `69:117834` | - |
+| Folder Tag | `69:117027` | - |
 | Navigation Button | `69:116209` | Atom: `63:118140` |
 | Chevron | `68:122573` | Atom: `60:67765`, Dropdown: `60:68188` |
-| Colours | `67:95057` | — |
-| Text Styles | `67:94132` | — |
-| Building Blocks | `68:97932` | — |
-| Icons | `68:94653` | — |
-| Wallpapers | `68:94977` | — |
-| Halftone Textures | `73:914` | — |
+| Colours | `67:95057` | - |
+| Text Styles | `67:94132` | - |
+| Building Blocks | `68:97932` | - |
+| Icons | `68:94653` | - |
+| Wallpapers | `68:94977` | - |
+| Halftone Textures | `73:914` | - |
 
-## Implementation Units — Remaining Work
+## Implementation Units: Remaining Work
 
 ### Phase A: Infrastructure (do first)
 
@@ -254,7 +254,7 @@ Utility classes (defined in globals.css):
   - Also injects the `@utility` classes via a `<style>` tag (os9-raised, os9-inset, etc.)
   - Accept optional `theme` prop for future theme variants
   - Register as `registry:base` type so `shadcn add` sets up everything
-  - This should be the FIRST thing a user installs — it bootstraps the design system
+  - This should be the FIRST thing a user installs: it bootstraps the design system
   - No Radix dependency
 
 - [x] **Unit 47: RetroTypography**
@@ -279,7 +279,7 @@ Utility classes (defined in globals.css):
   **Files:** Create `registry/new-york/ui/retro-form.tsx`, `app/preview/form/page.tsx`
 
   **Approach:**
-  - Follow shadcn's Form component pattern exactly — it's a thin wrapper around RHF
+  - Follow shadcn's Form component pattern exactly: it's a thin wrapper around RHF
   - Export: RetroForm, RetroFormField, RetroFormItem, RetroFormLabel, RetroFormControl, RetroFormDescription, RetroFormMessage
   - RetroFormMessage: Geneva 10px, red text (#cc0000) for errors, with OS9-style alert icon
   - RetroFormDescription: Geneva 9px, --os9-gray-700 text
@@ -462,7 +462,7 @@ Utility classes (defined in globals.css):
 
 - [x] **Unit 60: RetroDesktop**
 
-  **Goal:** Full-page OS9 desktop layout — the signature experience.
+  **Goal:** Full-page OS9 desktop layout: the signature experience.
 
   **Files:** Create `registry/new-york/ui/retro-desktop.tsx`, `app/preview/desktop/page.tsx`
 
@@ -473,7 +473,7 @@ Utility classes (defined in globals.css):
   - RetroDesktopArea: flex-1, bg: os9-gray-200 or optional wallpaper pattern, relative positioned for window dragging
   - RetroDesktopIcon: desktop shortcut icon with label below (64x64 icon area + Geneva 10px label, click to select with azul highlight)
   - Children (RetroWindows) render as floating, z-indexed windows within the desktop area
-  - This is the "wow" component — makes any app look like Mac OS 9
+  - This is the "wow" component: makes any app look like Mac OS 9
   - `registryDependencies: ["retro-menu-bar", "retro-window"]`
 
 - [x] **Unit 61: RetroIconSet**
@@ -486,7 +486,7 @@ Utility classes (defined in globals.css):
   - Fetch from Figma: `get_design_context(nodeId: "68:94653")` for the Icons frame
   - Export individual icon components: RetroIconFolder, RetroIconDocument, RetroIconTrash, RetroIconHardDrive, RetroIconFloppy, RetroIconApplication, RetroIconAlert, RetroIconInfo, RetroIconQuestion, RetroIconStop, RetroIconNetwork, RetroIconPrinter, RetroIconCD, RetroIconSearch, RetroIconPreferences
   - Each icon: inline SVG, 32x32 default size, accepts `size` and `className` props
-  - OS9 icons are distinctive — colorful 32x32 pixel art style with subtle gradients
+  - OS9 icons are distinctive: colorful 32x32 pixel art style with subtle gradients
   - Since Figma image assets expire, these must be recreated as pure SVG paths
   - Also export a `<RetroIcon name="folder" />` convenience wrapper
   - cva size variants: sm (16px), default (32px), lg (48px), xl (64px)
@@ -499,8 +499,8 @@ Utility classes (defined in globals.css):
 
   **Approach:**
   - Export two loading indicators:
-    1. `RetroSpinner`: The classic Mac "watch cursor" — an animated SVG of a wristwatch with rotating hands (or simplified: spinning arrows)
-    2. `RetroBeachBall`: The spinning beach ball (wait cursor) — a rotating circle with colored segments
+    1. `RetroSpinner`: The classic Mac "watch cursor": an animated SVG of a wristwatch with rotating hands (or simplified: spinning arrows)
+    2. `RetroBeachBall`: The spinning beach ball (wait cursor): a rotating circle with colored segments
   - Both: accept `size` (sm/default/lg) and `className`
   - CSS animation only, no JS animation frames
   - The watch cursor is THE iconic Mac loading indicator
@@ -528,7 +528,7 @@ Utility classes (defined in globals.css):
   **Approach:**
   - Use `@radix-ui/react-aspect-ratio`
   - Thin wrapper with optional os9-inset border
-  - Trivial component — mainly for API parity with shadcn
+  - Trivial component: mainly for API parity with shadcn
 
 ### Phase E: Finalization
 
@@ -553,9 +553,9 @@ Utility classes (defined in globals.css):
 
   **Approach:**
   - Add all new items to registry.json
-  - Run `pnpm registry:build` — verify every JSON file exists
-  - Run `npx tsc --noEmit` — verify zero errors
-  - Run `pnpm build` — verify all pages render
+  - Run `pnpm registry:build`: verify every JSON file exists
+  - Run `npx tsc --noEmit`: verify zero errors
+  - Run `pnpm build`: verify all pages render
   - Count: should be ~55-60 total components
   - Update CLAUDE.md with final component count
   - Update plan status to `completed`
@@ -588,16 +588,16 @@ Depends on other new components:
 
 ## Recommended Execution Order
 
-**Batch 1 (infrastructure + simple, all parallel — 8 components):**
+**Batch 1 (infrastructure + simple, all parallel: 8 components):**
 theme-provider, typography, spinner, toolbar, aspect-ratio, input-otp, carousel, resizable
 
-**Batch 2 (medium complexity, all parallel — 5 components):**
+**Batch 2 (medium complexity, all parallel: 5 components):**
 form, command, calendar, chart, drawer
 
-**Batch 3 (composed, depends on Batch 2 — 4 components):**
+**Batch 3 (composed, depends on Batch 2: 4 components):**
 combobox (needs command), date-picker (needs calendar), data-table (needs tanstack), sidebar
 
-**Batch 4 (OS9-specific features — 2 components):**
+**Batch 4 (OS9-specific features: 2 components):**
 desktop, icon-set
 
 **Batch 5 (finalization):**

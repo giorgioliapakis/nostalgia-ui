@@ -21,7 +21,7 @@ export default function TitleBarPreview() {
             onZoom={() => alert("Zoom clicked")}
           />
           <RetroTitleBar title="Macintosh HD" />
-          <RetroTitleBar title="SimpleText — My Document.txt" />
+          <RetroTitleBar title="SimpleText: My Document.txt" />
         </div>
       </section>
 
@@ -31,7 +31,7 @@ export default function TitleBarPreview() {
         <div className="flex flex-col gap-4">
           <RetroTitleBar title="Untitled" active={false} />
           <RetroTitleBar title="Macintosh HD" active={false} />
-          <RetroTitleBar title="SimpleText — My Document.txt" active={false} />
+          <RetroTitleBar title="SimpleText: My Document.txt" active={false} />
         </div>
       </section>
 

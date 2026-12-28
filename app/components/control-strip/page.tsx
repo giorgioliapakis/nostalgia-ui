@@ -61,7 +61,7 @@ export default function ControlStripPreview() {
   const [volume, setVolume] = React.useState("5")
   const [depth, setDepth] = React.useState("thousands")
   const [appleTalk, setAppleTalk] = React.useState(true)
-  const [log, setLog] = React.useState<string>("—")
+  const [log, setLog] = React.useState<string>("-")
 
   return (
     <ComponentDocLayout

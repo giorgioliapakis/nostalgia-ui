@@ -133,8 +133,8 @@ interface RetroDesktopAreaProps
   extends React.HTMLAttributes<HTMLDivElement> {
   /**
    * Wallpaper variant.
-   * - "default" — plain os9-gray-200
-   * - "pattern" — subtle repeating dot pattern
+   * - "default": plain os9-gray-200
+   * - "pattern": subtle repeating dot pattern
    */
   wallpaper?: "default" | "pattern"
 }
@@ -174,7 +174,7 @@ RetroDesktopArea.displayName = "RetroDesktopArea"
 
 interface RetroDesktopIconProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
-  /** The icon content — a ReactNode rendered in the 32x32 icon area. */
+  /** The icon content: a ReactNode rendered in the 32x32 icon area. */
   icon: React.ReactNode
   /** The label displayed below the icon. */
   label: string

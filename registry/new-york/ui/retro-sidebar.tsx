@@ -243,7 +243,7 @@ function RetroSidebar(
         transition: "width 150ms ease-in-out",
       }}
     >
-      {/* Fixed sidebar container — pinned to viewport */}
+      {/* Fixed sidebar container: pinned to viewport */}
       <div
         className={cn(
           "fixed inset-y-0 z-10 flex h-svh",
