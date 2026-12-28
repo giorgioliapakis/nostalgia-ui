@@ -72,13 +72,15 @@ import {
   useRetroToast,
 } from "@/registry/new-york/ui/retro-toast"
 import { RetroSeparator } from "@/registry/new-york/ui/retro-separator"
-import { TOTAL_COMPONENTS } from "../components/_components/nav-data"
+import { NAV_ITEMS, TOTAL_COMPONENTS } from "../components/_components/nav-data"
+import { BLOCKS } from "../blocks/_components/blocks-data"
+import { GUIDES } from "../guides/_components/guides-data"
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
 /* ------------------------------------------------------------------ */
 
-type WindowId = "welcome" | "install" | "sampler"
+type WindowId = "welcome" | "install" | "sampler" | "readme"
 
 type WinState = {
   visible: boolean
@@ -117,6 +119,13 @@ const INITIAL_LAYOUT: Record<WindowId, WinState> = {
     x: "round(min(46vw, 100vw - 450px), 1px)",
     y: "round(max(40px, (100vh - 20px) * 0.08), 1px)",
     z: 2,
+    collapsed: false,
+  },
+  readme: {
+    visible: true,
+    x: "round(min(46vw, 100vw - 450px), 1px)",
+    y: "round(max(430px, (100vh - 20px) * 0.56), 1px)",
+    z: 1,
     collapsed: false,
   },
 }
@@ -340,6 +349,60 @@ function SamplerTabs({
 }
 
 /* ------------------------------------------------------------------ */
+/*  Site links (shared between desktop + mobile)                       */
+/* ------------------------------------------------------------------ */
+
+const pick = <T extends { slug: string }>(items: T[], slugs: string[]) =>
+  slugs.flatMap((slug) => items.filter((item) => item.slug === slug))
+
+const LINK_GROUPS = [
+  {
+    label: "Guides",
+    links: GUIDES.map((g) => ({ name: g.name, href: `/guides/${g.slug}` })),
+  },
+  {
+    label: "Components",
+    links: [
+      ...pick(NAV_ITEMS, ["button", "window", "dialog", "menu-bar", "dropdown-menu", "tabs", "sidebar", "data-table"])
+        .map((c) => ({ name: c.name, href: `/components/${c.slug}` })),
+      { name: `All ${TOTAL_COMPONENTS}`, href: "/components" },
+    ],
+  },
+  {
+    label: "Blocks",
+    links: [
+      ...pick(BLOCKS, ["ai-chat", "desktop-shell", "finder-window", "boot-screen"])
+        .map((b) => ({ name: b.name, href: `/blocks/${b.slug}` })),
+      { name: `All ${BLOCKS.length}`, href: "/blocks" },
+    ],
+  },
+]
+
+function SiteLinks() {
+  return (
+    <nav aria-label="Site" className="flex flex-col gap-[12px]">
+      {LINK_GROUPS.map((group) => (
+        <div key={group.label}>
+          <h2 className="os9-heading mb-[6px] text-[12px] text-os9-black">{group.label}</h2>
+          <ul className="flex flex-wrap gap-x-[12px] gap-y-[6px]">
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="font-[family-name:var(--font-sans)] text-[11px] text-os9-black underline hover:text-os9-azul"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /*  Menu bar (shared between desktop + mobile)                         */
 /* ------------------------------------------------------------------ */
 
@@ -539,6 +602,7 @@ function DesktopInner() {
             <RetroDropdownMenuCheckboxItem checked={wins.welcome.visible} onCheckedChange={() => toggle("welcome")}>Welcome</RetroDropdownMenuCheckboxItem>
             <RetroDropdownMenuCheckboxItem checked={wins.install.visible} onCheckedChange={() => toggle("install")}>Install</RetroDropdownMenuCheckboxItem>
             <RetroDropdownMenuCheckboxItem checked={wins.sampler.visible} onCheckedChange={() => toggle("sampler")}>Component Sampler</RetroDropdownMenuCheckboxItem>
+            <RetroDropdownMenuCheckboxItem checked={wins.readme.visible} onCheckedChange={() => toggle("readme")}>Read Me</RetroDropdownMenuCheckboxItem>
             <RetroDropdownMenuSeparator />
             <RetroDropdownMenuItem onClick={showAll}>Reset Layout</RetroDropdownMenuItem>
           </RetroDropdownMenuContent>
@@ -615,7 +679,7 @@ function DesktopInner() {
               {/* Desktop Icons */}
               <div className="absolute top-[16px] right-[16px] flex flex-col gap-[8px] items-end z-[1]">
                 <RetroDesktopIcon icon={<RetroIcon name="folder" />} label="Components" onDoubleClick={() => router.push("/components")} />
-                <RetroDesktopIcon icon={<RetroIcon name="document" />} label="README" onDoubleClick={() => setAboutOpen(true)} />
+                <RetroDesktopIcon icon={<RetroIcon name="document" />} label="Read Me" onDoubleClick={() => focus("readme")} />
                 <RetroDesktopIcon icon={<RetroIcon name="hard-drive" />} label="nostalgia-ui" onDoubleClick={() => focus("welcome")} />
                 <RetroDesktopIcon icon={<RetroIcon name="application" />} label="Install" onDoubleClick={() => focus("install")} />
                 <RetroDesktopIcon icon={<RetroIcon name="trash" />} label="Trash" onDoubleClick={() => toast({ title: "Trash", description: "The Trash is empty." })} />
@@ -680,6 +744,15 @@ function DesktopInner() {
                   {!wins.sampler.collapsed && (
                     <SamplerTabs idPrefix="win" toast={toast} />
                   )}
+                </RetroWindow>
+              )}
+
+              {/* Read Me Window */}
+              {renderWindow(
+                "readme",
+                420,
+                <RetroWindow title="Read Me" active={activeId === "readme"} onClose={() => close("readme")} onCollapse={() => collapseWin("readme")} className="w-full">
+                  {!wins.readme.collapsed && <SiteLinks />}
                 </RetroWindow>
               )}
             </div>
@@ -750,6 +823,13 @@ function DesktopInner() {
             <section className="px-[16px] pb-[20px]">
               <RetroWindow title="Component Sampler" active className="w-full mx-auto max-w-[400px]">
                 <SamplerTabs idPrefix="mobile" toast={toast} />
+              </RetroWindow>
+            </section>
+
+            {/* Site links */}
+            <section className="px-[16px] pb-[20px]">
+              <RetroWindow title="Read Me" active className="w-full mx-auto max-w-[400px]">
+                <SiteLinks />
               </RetroWindow>
             </section>
 
