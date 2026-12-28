@@ -55,7 +55,8 @@ Params:
 - Never use Figma image asset URLs in components (they expire in 7 days)
 - `registry.json` is the source of truth for the registry build
 - Docs nav/sitemap data lives in `app/components/_components/nav-data.ts`. Add an entry there for every new `app/components/<slug>/page.tsx`
-- Server-component doc pages export `metadata` (title = nav name); pages with state/handlers stay `"use client"`
+- Doc pages build `metadata` with `componentMetadata(slug, …)`, `blockMetadata(slug, …)` or `pageMetadata(…)` from `lib/docs-metadata.ts`, which sets the title, canonical and `/og/<path>` share card. Pages with state/handlers stay `"use client"`
+- Guides live at `app/guides/<slug>/page.tsx` (data: `app/guides/_components/guides-data.ts`)
 - No border-radius anywhere (OS9 = square corners, except Balloon Help tooltips)
 - Hover highlights: azul (#333399) for menu items, lavender (#ccccff) for generic items
 

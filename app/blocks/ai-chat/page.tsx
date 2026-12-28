@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { blockMetadata } from "@/lib/docs-metadata"
 
 import { BlockDocLayout } from "../_components/block-doc-layout"
 import { AiChatDemo } from "./demo"
@@ -6,10 +6,9 @@ import { AiChatDemo } from "./demo"
 const description =
   "A Mac OS 9 chat window for an AI assistant: streaming replies behind an insertion caret, the watch while it thinks, tool calls with Show Details, approval alerts, suggested prompts and a model picker. Drive it from the AI SDK's useChat, or leave the messages out to run a scripted demo."
 
-export const metadata: Metadata = {
-  title: "AI Chat",
+export const metadata = blockMetadata("ai-chat", {
   description,
-}
+})
 
 const USAGE = `"use client"
 import { useChat } from "@ai-sdk/react"

@@ -245,9 +245,9 @@ export default function Home() {
           {/* ============================================================ */}
           <RetroWindow title="nostalgia-ui" className="max-w-4xl mx-auto">
             <div className="p-6 space-y-4">
-              <p className="os9-heading text-[12px]">
+              <h1 className="os9-heading text-[12px]">
                 Mac OS 9 UI Components for React
-              </p>
+              </h1>
               <p className="text-[10px] leading-normal">
                 A shadcn-compatible component registry with {TOTAL_COMPONENTS} Mac OS 9 styled components.
                 Every visual effect is pure CSS, with zero image assets.

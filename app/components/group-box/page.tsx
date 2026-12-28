@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroGroupBox } from "@/registry/new-york/ui/retro-group-box"
 import { RetroCheckbox } from "@/registry/new-york/ui/retro-checkbox"
 import { RetroLabel } from "@/registry/new-york/ui/retro-label"
@@ -19,10 +19,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "Mac OS 9 group boxes: an etched frame whose title interrupts the top border. Primary (dark etch) and secondary (light etch) variants, with plain text, checkbox or pop-up menu titles."
 
-export const metadata: Metadata = {
-  title: "Group Box",
+export const metadata = componentMetadata("group-box", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `<RetroGroupBox title="Startup Disk">…</RetroGroupBox>
 <RetroGroupBox variant="secondary" title="Options">…</RetroGroupBox>

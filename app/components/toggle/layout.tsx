@@ -1,9 +1,8 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 
-export const metadata: Metadata = {
-  title: "Toggle",
+export const metadata = componentMetadata("toggle", {
   description: "A pressable toggle button with Mac OS 9 raised and pressed bevel states.",
-}
+})
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children

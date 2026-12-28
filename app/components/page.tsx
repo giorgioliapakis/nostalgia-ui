@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { RetroWindow } from "@/registry/new-york/ui/retro-window"
@@ -12,14 +11,15 @@ import {
 import { RetroBadge } from "@/registry/new-york/ui/retro-badge"
 import { RetroSeparator } from "@/registry/new-york/ui/retro-separator"
 
+import { pageMetadata } from "@/lib/docs-metadata"
 import { NAV_GROUPS, TOTAL_COMPONENTS } from "./_components/nav-data"
 
-export const metadata: Metadata = {
-  title: "Components",
+export const metadata = pageMetadata({
+  title: "Mac OS 9 Components for React and shadcn",
   description:
     "Mac OS 9 styled React components built with UI SDK and Tailwind CSS v4. Install any component with the shadcn CLI.",
-  alternates: { canonical: "/components" },
-}
+  path: "/components",
+})
 
 /* ------------------------------------------------------------------ */
 /*  Overview page                                                      */
@@ -31,7 +31,7 @@ export default function ComponentsOverview() {
       {/* Hero */}
       <RetroWindow title="Components" active className="max-w-[640px] mb-8">
         <div className="flex flex-col gap-3">
-          <h1 className="os9-heading text-[16px]">nostalgia-ui Components</h1>
+          <h1 className="os9-heading text-[16px]">Mac OS 9 Components for React</h1>
           <p className="font-[family-name:var(--font-sans)] text-[11px] leading-[1.5] text-os9-black">
             {TOTAL_COMPONENTS} Mac OS 9 styled components built with UI SDK and Tailwind CSS.
             Each component is a drop-in replacement installable via the shadcn

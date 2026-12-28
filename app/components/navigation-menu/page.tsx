@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroNavigationMenu,
   RetroNavigationMenuList,
@@ -9,11 +9,10 @@ import {
 } from "@/registry/new-york/ui/retro-navigation-menu"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Navigation Menu",
+export const metadata = componentMetadata("navigation-menu", {
   description:
     "A horizontal navigation menu with Mac OS 9 styled triggers and dropdown content panels.",
-}
+})
 
 export default function NavigationMenuPreview() {
   return (

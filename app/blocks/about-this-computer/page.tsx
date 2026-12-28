@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { blockMetadata } from "@/lib/docs-metadata"
 
 import { AboutThisComputerBlock } from "@/registry/new-york/blocks/about-this-computer"
 import {
@@ -12,16 +12,15 @@ import { BlockDocLayout } from "../_components/block-doc-layout"
 const description =
   "The About This Computer window: Mac OS version, built-in and virtual memory, and a proportional memory bar for every running application."
 
-export const metadata: Metadata = {
-  title: "About This Computer",
+export const metadata = blockMetadata("about-this-computer", {
   description,
-}
+})
 
 export default function AboutThisComputerPage() {
   return (
     <BlockDocLayout
       name="about-this-computer"
-      title="About This Computer"
+      title="Mac OS 9 About This Computer"
       description={description}
       exportName="AboutThisComputerBlock"
     >

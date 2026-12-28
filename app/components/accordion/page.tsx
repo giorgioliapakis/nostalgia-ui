@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroAccordion,
   RetroAccordionItem,
@@ -7,11 +7,10 @@ import {
 } from "@/registry/new-york/ui/retro-accordion"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Accordion",
+export const metadata = componentMetadata("accordion", {
   description:
     "A vertically stacked set of collapsible sections with Mac OS 9 disclosure styling.",
-}
+})
 
 export default function AccordionPreview() {
   return (

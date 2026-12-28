@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroFolderTag } from "@/registry/new-york/ui/retro-folder-tag"
 import {
   RetroIconDocument,
@@ -10,10 +10,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "The Mac OS 9 folder tag: the tab of a pop-up window, holding a small icon and the folder name. Active and inactive states, and tabs that sit on top of or hang below their window."
 
-export const metadata: Metadata = {
-  title: "Folder Tag",
+export const metadata = componentMetadata("folder-tag", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `<RetroFolderTag icon={<RetroIconFolder size="sm" />}>Documents</RetroFolderTag>
 <RetroFolderTag active={false}>Applications</RetroFolderTag>

@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroSpinner, RetroBeachBall } from "@/registry/new-york/ui/retro-spinner"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Spinner",
+export const metadata = componentMetadata("spinner", {
   description:
     "Loading spinners in watch cursor and beach ball variants inspired by Mac OS 9.",
-}
+})
 
 export default function SpinnerPreview() {
   return (

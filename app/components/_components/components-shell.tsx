@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { FlairToggle } from "@/app/_components/flair-toggle"
 import { NAV_GROUPS, TOTAL_COMPONENTS } from "./nav-data"
 import { BLOCKS } from "../../blocks/_components/blocks-data"
+import { GUIDES } from "../../guides/_components/guides-data"
 
 import {
   RetroSidebarProvider,
@@ -108,6 +109,21 @@ function SidebarNav() {
                 </RetroSidebarMenu>
               </RetroSidebarGroup>
             ))}
+            <RetroSidebarGroup>
+              <RetroSidebarGroupLabel>Guides</RetroSidebarGroupLabel>
+              <RetroSidebarMenu>
+                {GUIDES.map((guide) => {
+                  const href = `/guides/${guide.slug}`
+                  return (
+                    <RetroSidebarMenuItem key={guide.slug}>
+                      <RetroSidebarMenuButton isActive={pathname === href} render={<Link href={href} />}>
+                        <span>{guide.name}</span>
+                      </RetroSidebarMenuButton>
+                    </RetroSidebarMenuItem>
+                  )
+                })}
+              </RetroSidebarMenu>
+            </RetroSidebarGroup>
             <RetroSidebarGroup>
               <RetroSidebarGroupLabel>Blocks</RetroSidebarGroupLabel>
               <RetroSidebarMenu>

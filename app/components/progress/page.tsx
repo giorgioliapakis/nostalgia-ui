@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroProgress } from "@/registry/new-york/ui/retro-progress"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 import { ProgressDemo } from "./progress-demo"
 
-export const metadata: Metadata = {
-  title: "Progress",
+export const metadata = componentMetadata("progress", {
   description:
     "A progress bar with Mac OS 9 candy-stripe pattern in determinate and indeterminate modes.",
-}
+})
 
 export default function ProgressPreview() {
   return (

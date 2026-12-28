@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroBevelButton } from "@/registry/new-york/ui/retro-bevel-button"
 import {
   RetroIconDocument,
@@ -13,10 +13,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "A Mac OS 9 Appearance Manager bevel button: square-ish, icon above or beside the label, three bevel depths, sticky toggle behaviour and an optional pop-up menu arrow."
 
-export const metadata: Metadata = {
-  title: "Bevel Button",
+export const metadata = componentMetadata("bevel-button", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `<RetroBevelButton icon={<RetroIconFolder size="default" />} iconPosition="top">
   Folders

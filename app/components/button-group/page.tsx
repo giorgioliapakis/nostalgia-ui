@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroButtonGroup,
   RetroButtonGroupSeparator,
@@ -11,10 +11,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "Joins buttons, inputs and labels into one Mac OS 9 control strip with shared borders. Horizontal or vertical, with etched separators and text segments."
 
-export const metadata: Metadata = {
-  title: "Button Group",
+export const metadata = componentMetadata("button-group", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `
 <RetroButtonGroup>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroItem,
   RetroItemActions,
@@ -26,10 +26,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "A flexible row for lists, settings and file browsers: media, title, description and actions, in default, outline and muted Mac OS 9 styles."
 
-export const metadata: Metadata = {
-  title: "Item",
+export const metadata = componentMetadata("item", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `
 <RetroItem variant="outline">

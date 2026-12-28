@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroAvatar,
   RetroAvatarImage,
@@ -6,11 +6,10 @@ import {
 } from "@/registry/new-york/ui/retro-avatar"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Avatar",
+export const metadata = componentMetadata("avatar", {
   description:
     "A user avatar with image and fallback initials in Mac OS 9 beveled frame styling.",
-}
+})
 
 export default function AvatarPreview() {
   return (

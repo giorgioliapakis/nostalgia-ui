@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroInputOTP,
   RetroInputOTPGroup,
@@ -7,11 +7,10 @@ import {
 } from "@/registry/new-york/ui/retro-input-otp"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Input OTP",
+export const metadata = componentMetadata("input-otp", {
   description:
     "A one-time password input with Mac OS 9 beveled digit slots and blinking caret.",
-}
+})
 
 export default function InputOTPPreview() {
   return (

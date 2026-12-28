@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroInputGroup,
   RetroInputGroupAddon,
@@ -18,10 +18,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "A Mac OS 9 inset text well that combines an input or textarea with icons, text, buttons and shortcuts. The whole well takes the focus ring."
 
-export const metadata: Metadata = {
-  title: "Input Group",
+export const metadata = componentMetadata("input-group", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `
 <RetroInputGroup>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroHoverCard,
   RetroHoverCardTrigger,
@@ -6,11 +6,10 @@ import {
 } from "@/registry/new-york/ui/retro-hover-card"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Hover Card",
+export const metadata = componentMetadata("hover-card", {
   description:
     "A hover-triggered popup card with Mac OS 9 raised bevel for previewing link content.",
-}
+})
 
 export default function HoverCardPreview() {
   return (

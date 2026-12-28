@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroSeparator } from "@/registry/new-york/ui/retro-separator"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Separator",
+export const metadata = componentMetadata("separator", {
   description:
     "A horizontal or vertical divider line with the classic Mac OS 9 beveled light-and-dark effect.",
-}
+})
 
 export default function SeparatorPreview() {
   return (
