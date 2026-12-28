@@ -40,7 +40,14 @@ const MENU_TRIGGER_CLS =
 /* ------------------------------------------------------------------ */
 
 function SidebarNav() {
-  const pathname = usePathname()
+  const currentPath = usePathname()
+  /* Highlight the clicked row at once; the page may still be loading. */
+  const [clicked, setClicked] = React.useState<{ href: string; from: string } | null>(null)
+  if (clicked && clicked.from !== currentPath) setClicked(null) // arrived
+  const pathname = clicked?.href ?? currentPath
+  const navLink = (href: string) => (
+    <Link href={href} onNavigate={() => setClicked({ href, from: currentPath })} />
+  )
   const { open } = useRetroSidebar()
 
   return (
@@ -77,13 +84,13 @@ function SidebarNav() {
             <RetroSidebarGroup>
               <RetroSidebarMenu>
                 <RetroSidebarMenuItem>
-                  <RetroSidebarMenuButton isActive={pathname === "/components"} render={<Link href="/components" />}><span>Overview</span></RetroSidebarMenuButton>
+                  <RetroSidebarMenuButton isActive={pathname === "/components"} render={navLink("/components")}><span>Overview</span></RetroSidebarMenuButton>
                 </RetroSidebarMenuItem>
                 <RetroSidebarMenuItem>
-                  <RetroSidebarMenuButton isActive={pathname === "/components/all"} render={<Link href="/components/all" />}><span>All Components</span></RetroSidebarMenuButton>
+                  <RetroSidebarMenuButton isActive={pathname === "/components/all"} render={navLink("/components/all")}><span>All Components</span></RetroSidebarMenuButton>
                 </RetroSidebarMenuItem>
                 <RetroSidebarMenuItem>
-                  <RetroSidebarMenuButton isActive={pathname === "/blocks"} render={<Link href="/blocks" />}><span>Blocks</span></RetroSidebarMenuButton>
+                  <RetroSidebarMenuButton isActive={pathname === "/blocks"} render={navLink("/blocks")}><span>Blocks</span></RetroSidebarMenuButton>
                 </RetroSidebarMenuItem>
               </RetroSidebarMenu>
             </RetroSidebarGroup>
@@ -99,7 +106,7 @@ function SidebarNav() {
                       <RetroSidebarMenuItem key={item.slug}>
                         <RetroSidebarMenuButton
                           isActive={isActive}
-                          render={<Link href={href} />}
+                          render={navLink(href)}
                         >
                           <span>{item.name}</span>
                         </RetroSidebarMenuButton>
@@ -116,7 +123,7 @@ function SidebarNav() {
                   const href = `/guides/${guide.slug}`
                   return (
                     <RetroSidebarMenuItem key={guide.slug}>
-                      <RetroSidebarMenuButton isActive={pathname === href} render={<Link href={href} />}>
+                      <RetroSidebarMenuButton isActive={pathname === href} render={navLink(href)}>
                         <span>{guide.name}</span>
                       </RetroSidebarMenuButton>
                     </RetroSidebarMenuItem>
@@ -131,7 +138,7 @@ function SidebarNav() {
                   const href = `/blocks/${block.slug}`
                   return (
                     <RetroSidebarMenuItem key={block.slug}>
-                      <RetroSidebarMenuButton isActive={pathname === href} render={<Link href={href} />}>
+                      <RetroSidebarMenuButton isActive={pathname === href} render={navLink(href)}>
                         <span>{block.name}</span>
                       </RetroSidebarMenuButton>
                     </RetroSidebarMenuItem>
