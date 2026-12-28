@@ -82,8 +82,9 @@ type WindowId = "welcome" | "install" | "sampler"
 
 type WinState = {
   visible: boolean
-  x: number
-  y: number
+  /** CSS lengths until the window is dragged, then pixels. */
+  x: number | string
+  y: number | string
   z: number
   collapsed: boolean
 }
@@ -91,34 +92,33 @@ type WinState = {
 const TITLE_BAR_H = 19
 
 /* ------------------------------------------------------------------ */
-/*  Initial window layout (based on viewport)                          */
+/*  Initial window layout                                              */
 /* ------------------------------------------------------------------ */
 
-function initLayout(vw: number, vh: number): Record<WindowId, WinState> {
-  const dh = vh - 20
-  return {
-    welcome: {
-      visible: true,
-      x: Math.round(Math.max(24, vw * 0.06)),
-      y: Math.round(Math.max(24, dh * 0.06)),
-      z: 3,
-      collapsed: false,
-    },
-    install: {
-      visible: true,
-      x: Math.round(Math.max(32, vw * 0.04)),
-      y: Math.round(Math.max(280, dh * 0.54)),
-      z: 1,
-      collapsed: false,
-    },
-    sampler: {
-      visible: true,
-      x: Math.round(Math.min(vw * 0.46, vw - 450)),
-      y: Math.round(Math.max(40, dh * 0.08)),
-      z: 2,
-      collapsed: false,
-    },
-  }
+/* CSS math, so the server-rendered HTML paints in place before any JS runs.
+   Rounded: half pixels blur the bevels. */
+const INITIAL_LAYOUT: Record<WindowId, WinState> = {
+  welcome: {
+    visible: true,
+    x: "round(max(24px, 6vw), 1px)",
+    y: "round(max(24px, (100vh - 20px) * 0.06), 1px)",
+    z: 3,
+    collapsed: false,
+  },
+  install: {
+    visible: true,
+    x: "round(max(32px, 4vw), 1px)",
+    y: "round(max(280px, (100vh - 20px) * 0.54), 1px)",
+    z: 1,
+    collapsed: false,
+  },
+  sampler: {
+    visible: true,
+    x: "round(min(46vw, 100vw - 450px), 1px)",
+    y: "round(max(40px, (100vh - 20px) * 0.08), 1px)",
+    z: 2,
+    collapsed: false,
+  },
 }
 
 /* ------------------------------------------------------------------ */
@@ -354,42 +354,9 @@ function DesktopInner() {
   const { toast } = useRetroToast()
   const router = useRouter()
 
-  const [booted, setBooted] = React.useState(false)
-  const [bootProgress, setBootProgress] = React.useState(0)
-  const [laidOut, setLaidOut] = React.useState(false)
-  const [wins, setWins] = React.useState<Record<WindowId, WinState>>(() =>
-    initLayout(1200, 800)
-  )
+  const [wins, setWins] = React.useState(INITIAL_LAYOUT)
   const zRef = React.useRef(10)
   const [aboutOpen, setAboutOpen] = React.useState(false)
-
-  React.useEffect(() => {
-    setWins(initLayout(window.innerWidth, window.innerHeight))
-    setLaidOut(true)
-
-    let bv: ReturnType<typeof setInterval> | undefined
-
-    if (sessionStorage.getItem("nostalgia-booted")) {
-      setBooted(true)
-      setBootProgress(100)
-    } else {
-      bv = setInterval(() => {
-        setBootProgress((p) => {
-          if (p >= 100) {
-            if (bv) clearInterval(bv)
-            sessionStorage.setItem("nostalgia-booted", "1")
-            setTimeout(() => setBooted(true), 250)
-            return 100
-          }
-          return p + 5
-        })
-      }, 50)
-    }
-
-    return () => {
-      if (bv) clearInterval(bv)
-    }
-  }, [])
 
   /* ---- window management ---- */
 
@@ -419,7 +386,7 @@ function DesktopInner() {
 
   const showAll = React.useCallback(() => {
     zRef.current = 10
-    setWins(initLayout(window.innerWidth, window.innerHeight))
+    setWins(INITIAL_LAYOUT)
   }, [])
 
   const copyCmd = React.useCallback(async () => {
@@ -459,8 +426,8 @@ function DesktopInner() {
         id,
         startX: e.clientX,
         startY: e.clientY,
-        posX: parseFloat(e.currentTarget.style.left) || 0,
-        posY: parseFloat(e.currentTarget.style.top) || 0,
+        posX: e.currentTarget.offsetLeft,
+        posY: e.currentTarget.offsetTop,
       }
       e.currentTarget.setPointerCapture(e.pointerId)
       e.preventDefault()
@@ -628,29 +595,6 @@ function DesktopInner() {
 
   return (
     <>
-      {/* Boot Screen */}
-      <div
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-os9-gray-200"
-        style={{
-          opacity: booted ? 0 : 1,
-          pointerEvents: booted ? "none" : "auto",
-          transition: "opacity 0.35s ease-out",
-        }}
-      >
-        <RetroWindow title="nostalgia-ui" active className="w-[300px]">
-          <div className="flex flex-col items-center gap-[12px] py-[8px]">
-            <RetroIcon name="application" />
-            <p className="font-[family-name:var(--font-heading)] text-[12px] tracking-[0.42px] text-os9-black">
-              Starting up...
-            </p>
-            <RetroProgress aria-label="Starting up" value={bootProgress} className="w-full" />
-            <p className="font-[family-name:var(--font-sans)] text-[9px] text-os9-gray-700">
-              Loading {TOTAL_COMPONENTS} components...
-            </p>
-          </div>
-        </RetroWindow>
-      </div>
-
       {/* Shell */}
       {/* Layout is chosen with CSS (md:) so SSR and client markup agree. */}
       <div className="flex min-h-screen w-screen flex-col bg-os9-gray-200 md:h-screen md:overflow-hidden">
@@ -663,7 +607,6 @@ function DesktopInner() {
             <div
               className="relative flex-1 overflow-hidden bg-os9-gray-200"
               style={{
-                visibility: laidOut ? "visible" : "hidden",
                 backgroundImage:
                   "radial-gradient(circle, var(--os9-gray-400) 1px, transparent 1px)",
                 backgroundSize: "8px 8px",
