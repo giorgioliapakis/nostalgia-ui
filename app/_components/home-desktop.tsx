@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
@@ -80,7 +81,7 @@ import { GUIDES } from "../guides/_components/guides-data"
 /*  Types                                                              */
 /* ------------------------------------------------------------------ */
 
-type WindowId = "welcome" | "install" | "sampler" | "readme"
+type WindowId = "welcome" | "install" | "sampler" | "readme" | "chat"
 
 type WinState = {
   visible: boolean
@@ -108,7 +109,7 @@ const INITIAL_LAYOUT: Record<WindowId, WinState> = {
     collapsed: false,
   },
   install: {
-    visible: true,
+    visible: false,
     x: "round(max(32px, 4vw), 1px)",
     y: "round(max(280px, (100vh - 20px) * 0.54), 1px)",
     z: 1,
@@ -125,6 +126,13 @@ const INITIAL_LAYOUT: Record<WindowId, WinState> = {
     visible: true,
     x: "round(min(46vw, 100vw - 450px), 1px)",
     y: "round(max(430px, (100vh - 20px) * 0.56), 1px)",
+    z: 1,
+    collapsed: false,
+  },
+  chat: {
+    visible: true,
+    x: "round(max(32px, 4vw), 1px)",
+    y: 264,
     z: 1,
     collapsed: false,
   },
@@ -403,6 +411,48 @@ function SiteLinks() {
 }
 
 /* ------------------------------------------------------------------ */
+/*  AI chat (desktop only)                                             */
+/* ------------------------------------------------------------------ */
+
+const CHAT_TITLE = "AI Chat"
+/* fits between the Welcome window and the status bar */
+const CHAT_HEIGHT = "h-[clamp(260px,100vh-364px,420px)]"
+/* the same height for the block, and an empty state short enough not to scroll */
+const CHAT_CONTENT =
+  "[&>div]:h-[clamp(260px,100vh-364px,420px)] [&_[data-slot=retro-message-thread-content]>.h-full]:min-h-[calc(clamp(260px,100vh-364px,420px)-124px)]"
+
+function ChatPlaceholder() {
+  return (
+    <RetroWindow title={CHAT_TITLE} active={false} className="w-full">
+      <div className={CHAT_HEIGHT} />
+    </RetroWindow>
+  )
+}
+
+/* loads after the page, so the home page doesn't wait for the chat code */
+const AiChatBlock = dynamic(
+  () => import("@/registry/new-york/blocks/ai-chat").then((m) => m.AiChatBlock),
+  { ssr: false, loading: ChatPlaceholder }
+)
+
+const DESKTOP_QUERY = "(min-width: 768px)"
+
+function subscribeDesktop(onChange: () => void) {
+  const mql = window.matchMedia(DESKTOP_QUERY)
+  mql.addEventListener("change", onChange)
+  return () => mql.removeEventListener("change", onChange)
+}
+
+/** False on the server and on phones, which never download the chat. */
+function useIsDesktop() {
+  return React.useSyncExternalStore(
+    subscribeDesktop,
+    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => false
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /*  Menu bar (shared between desktop + mobile)                         */
 /* ------------------------------------------------------------------ */
 
@@ -417,6 +467,7 @@ function DesktopInner() {
   const { toast } = useRetroToast()
   const router = useRouter()
 
+  const isDesktop = useIsDesktop()
   const [wins, setWins] = React.useState(INITIAL_LAYOUT)
   const zRef = React.useRef(10)
   const [aboutOpen, setAboutOpen] = React.useState(false)
@@ -603,6 +654,7 @@ function DesktopInner() {
             <RetroDropdownMenuCheckboxItem checked={wins.install.visible} onCheckedChange={() => toggle("install")}>Install</RetroDropdownMenuCheckboxItem>
             <RetroDropdownMenuCheckboxItem checked={wins.sampler.visible} onCheckedChange={() => toggle("sampler")}>Component Sampler</RetroDropdownMenuCheckboxItem>
             <RetroDropdownMenuCheckboxItem checked={wins.readme.visible} onCheckedChange={() => toggle("readme")}>Read Me</RetroDropdownMenuCheckboxItem>
+            <RetroDropdownMenuCheckboxItem checked={wins.chat.visible} onCheckedChange={() => toggle("chat")}>{CHAT_TITLE}</RetroDropdownMenuCheckboxItem>
             <RetroDropdownMenuSeparator />
             <RetroDropdownMenuItem onClick={showAll}>Reset Layout</RetroDropdownMenuItem>
           </RetroDropdownMenuContent>
@@ -745,6 +797,24 @@ function DesktopInner() {
                     <SamplerTabs idPrefix="win" toast={toast} />
                   )}
                 </RetroWindow>
+              )}
+
+              {/* AI Chat Window */}
+              {renderWindow(
+                "chat",
+                420,
+                isDesktop ? (
+                  <AiChatBlock
+                    title={CHAT_TITLE}
+                    active={activeId === "chat"}
+                    onClose={() => close("chat")}
+                    collapsed={wins.chat.collapsed}
+                    onCollapsedChange={() => collapseWin("chat")}
+                    contentClassName={CHAT_CONTENT}
+                  />
+                ) : (
+                  <ChatPlaceholder />
+                )
               )}
 
               {/* Read Me Window */}
