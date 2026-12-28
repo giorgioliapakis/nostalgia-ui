@@ -628,9 +628,9 @@ function DesktopInner() {
                 <RetroWindow title="Welcome to nostalgia-ui" active={activeId === "welcome"} onClose={() => close("welcome")} onCollapse={() => collapseWin("welcome")} className="w-full">
                   {!wins.welcome.collapsed && (
                     <div className="flex flex-col gap-[12px]">
-                      <h1 className="font-[family-name:var(--font-heading)] text-[14px] tracking-[0.42px] text-os9-black">nostalgia-ui</h1>
+                      <h1 className="font-[family-name:var(--font-heading)] text-[14px] tracking-[0.42px] text-os9-black">Mac OS 9 components for React</h1>
                       <p className="font-[family-name:var(--font-sans)] text-[11px] leading-[1.5] text-os9-black">
-                        {TOTAL_COMPONENTS} Mac OS 9 components for React. Built with Tailwind CSS and UI SDK. Zero image assets. Install via the shadcn CLI.
+                        nostalgia-ui is {TOTAL_COMPONENTS} components built with Tailwind CSS and UI SDK. Zero image assets. Install via the shadcn CLI.
                       </p>
                       <div
                         className="flex items-center gap-[6px] p-[6px] font-mono text-[10px] text-os9-black cursor-pointer hover:bg-os9-lavender"
@@ -702,10 +702,10 @@ function DesktopInner() {
             >
               <div className="mx-auto max-w-[380px]">
                 <h1 className="font-[family-name:var(--font-heading)] text-[22px] tracking-[0.42px] text-os9-black mb-[8px]">
-                  nostalgia-ui
+                  Mac OS 9 components for React
                 </h1>
                 <p className="font-[family-name:var(--font-sans)] text-[13px] leading-[1.5] text-os9-black mb-[16px]">
-                  59 Mac&nbsp;OS&nbsp;9 components for React. Built with
+                  nostalgia-ui is {TOTAL_COMPONENTS} components built with
                   Tailwind&nbsp;CSS and UI&nbsp;SDK. Zero image assets.
                 </p>
                 <div
