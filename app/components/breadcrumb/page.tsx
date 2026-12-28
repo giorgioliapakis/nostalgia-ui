@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroBreadcrumb,
   RetroBreadcrumbList,
@@ -10,11 +10,10 @@ import {
 } from "@/registry/new-york/ui/retro-breadcrumb"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Breadcrumb",
+export const metadata = componentMetadata("breadcrumb", {
   description:
     "Finder-style breadcrumb navigation with right-pointing triangle separators.",
-}
+})
 
 export default function BreadcrumbPreview() {
   return (

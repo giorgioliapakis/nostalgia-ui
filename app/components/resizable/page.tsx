@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroResizablePanelGroup,
   RetroResizablePanel,
@@ -6,11 +6,10 @@ import {
 } from "@/registry/new-york/ui/retro-resizable"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Resizable",
+export const metadata = componentMetadata("resizable", {
   description:
     "Resizable panel layouts with Mac OS 9 styled drag handles and grip dot indicators.",
-}
+})
 
 export default function ResizablePreview() {
   return (

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroNativeSelect,
   RetroNativeSelectOptGroup,
@@ -10,10 +10,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "A native <select> styled as a Mac OS 9 pop-up menu button, with the raised bevel and double-arrow box. Keeps the browser's own menu, keyboard and form behaviour."
 
-export const metadata: Metadata = {
-  title: "Native Select",
+export const metadata = componentMetadata("native-select", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `
 <RetroNativeSelect defaultValue="geneva">

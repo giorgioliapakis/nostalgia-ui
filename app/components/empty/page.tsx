@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroEmpty,
   RetroEmptyContent,
@@ -21,10 +21,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "An empty state for folders, lists and search results: icon, title, description and actions, in the quiet style of an empty Mac OS 9 Finder window."
 
-export const metadata: Metadata = {
-  title: "Empty",
+export const metadata = componentMetadata("empty", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `
 <RetroEmpty>

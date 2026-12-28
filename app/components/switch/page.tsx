@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroSwitch } from "@/registry/new-york/ui/retro-switch"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Switch",
+export const metadata = componentMetadata("switch", {
   description:
     "A toggle switch with Mac OS 9 beveled track and sliding thumb indicator.",
-}
+})
 
 export default function SwitchPreview() {
   return (

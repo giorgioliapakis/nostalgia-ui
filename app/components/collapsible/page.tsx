@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroCollapsible,
   RetroCollapsibleTrigger,
@@ -6,11 +6,10 @@ import {
 } from "@/registry/new-york/ui/retro-collapsible"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Collapsible",
+export const metadata = componentMetadata("collapsible", {
   description:
     "A disclosure widget with Mac OS 9 triangle toggle for expanding and collapsing content.",
-}
+})
 
 export default function CollapsiblePreview() {
   return (

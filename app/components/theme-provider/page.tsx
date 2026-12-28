@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { NostalgiaProvider } from "@/registry/new-york/ui/retro-theme-provider"
 import { RetroButton } from "@/registry/new-york/ui/retro-button"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Theme Provider",
+export const metadata = componentMetadata("theme-provider", {
+  title: "Mac OS 9 Theme for React and shadcn",
   description:
     "A runtime override for the Mac OS 9 design tokens, for theming a subtree.",
-}
+})
 
 export default function ThemeProviderPreview() {
   return (

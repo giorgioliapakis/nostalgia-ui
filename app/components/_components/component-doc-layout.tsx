@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { RetroSeparator } from "@/registry/new-york/ui/retro-separator"
+import { NAV_ITEMS } from "./nav-data"
 
 interface ComponentDocProps {
   name: string
@@ -27,11 +28,15 @@ export function ComponentDocLayout({
   usage,
   children,
 }: ComponentDocProps) {
+  const navName = NAV_ITEMS.find((item) => `retro-${item.slug}` === name)?.name
+
   return (
     <main className="min-h-screen bg-os9-gray-200 p-8">
       {/* Header */}
       <div className="max-w-[720px] mb-6">
-        <h1 className="os9-heading text-[18px] mb-2">{title}</h1>
+        <h1 className="os9-heading text-[18px] mb-2">
+          {navName ? `Mac OS 9 ${navName}` : title}
+        </h1>
         <p className="font-[family-name:var(--font-sans)] text-[11px] leading-[1.5] text-os9-gray-700">
           {description}
         </p>

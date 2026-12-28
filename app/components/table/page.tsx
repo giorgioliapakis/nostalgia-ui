@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroTable,
   RetroTableHeader,
@@ -11,11 +11,10 @@ import {
 } from "@/registry/new-york/ui/retro-table"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Table",
+export const metadata = componentMetadata("table", {
   description:
     "A data table with Mac OS 9 Finder list view styling, beveled headers, and row selection.",
-}
+})
 
 const files = [
   {

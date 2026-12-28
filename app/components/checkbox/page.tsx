@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroCheckbox } from "@/registry/new-york/ui/retro-checkbox"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Checkbox",
+export const metadata = componentMetadata("checkbox", {
   description:
     "A checkbox input with Mac OS 9 beveled box, checkmark indicator and indeterminate dash.",
-}
+})
 
 export default function CheckboxPreview() {
   return (

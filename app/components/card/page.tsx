@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroCard,
   RetroCardHeader,
@@ -10,11 +10,10 @@ import {
 import { RetroButton } from "@/registry/new-york/ui/retro-button"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Card",
+export const metadata = componentMetadata("card", {
   description:
     "A content container with Mac OS 9 raised bevel, header, body, and footer sections.",
-}
+})
 
 export default function CardPreview() {
   return (

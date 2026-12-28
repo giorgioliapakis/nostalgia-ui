@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroIconFolder,
   RetroIconDocument,
@@ -24,11 +24,11 @@ import {
 } from "@/registry/new-york/ui/retro-icons"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Icons",
+export const metadata = componentMetadata("icons", {
+  title: "Mac OS 9 Icons for React",
   description:
     "21 pixel-art SVG icons inspired by Mac OS 9 in sm, default, lg, and xl sizes.",
-}
+})
 
 const allIcons = [
   { name: "Folder", Component: RetroIconFolder },

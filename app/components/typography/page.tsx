@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroBlockquote,
   RetroH1,
@@ -16,11 +16,10 @@ import {
 } from "@/registry/new-york/ui/retro-typography"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Typography",
+export const metadata = componentMetadata("typography", {
   description:
     "Mac OS 9 typography: a polymorphic RetroText with 8 variants plus shadcn-style semantic elements (headings, paragraphs, lists, blockquotes, inline code).",
-}
+})
 
 const variants = [
   {

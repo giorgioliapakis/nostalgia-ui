@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroToolbar,
   RetroToolbarButton,
@@ -7,11 +7,10 @@ import {
 } from "@/registry/new-york/ui/retro-toolbar"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Toolbar",
+export const metadata = componentMetadata("toolbar", {
   description:
     "An application toolbar with Mac OS 9 beveled buttons, separators, and grouped controls.",
-}
+})
 
 export default function ToolbarPreview() {
   return (

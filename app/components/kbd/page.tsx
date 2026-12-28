@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RETRO_KBD_KEYS as K,
   RetroKbd,
@@ -10,10 +10,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "Keyboard keycaps with a small raised bevel and Charcoal lettering. Renders the classic Mac modifier glyphs (⌘ ⌥ ⇧ ⌃) for shortcuts in menus, tooltips and docs."
 
-export const metadata: Metadata = {
-  title: "Kbd",
+export const metadata = componentMetadata("kbd", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `
 <RetroKbdGroup>

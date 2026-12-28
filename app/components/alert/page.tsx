@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroAlert,
   RetroAlertTitle,
@@ -6,11 +6,10 @@ import {
 } from "@/registry/new-york/ui/retro-alert"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Alert",
+export const metadata = componentMetadata("alert", {
   description:
     "An inline alert banner with Mac OS 9 beveled styling for notices, warnings, and errors.",
-}
+})
 
 function InfoIcon() {
   return (

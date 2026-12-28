@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import { RetroBadge } from "@/registry/new-york/ui/retro-badge"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Badge",
+export const metadata = componentMetadata("badge", {
   description:
     "A small status label with Mac OS 9 raised bevel in default, accent, and azul variants.",
-}
+})
 
 export default function BadgePreview() {
   return (

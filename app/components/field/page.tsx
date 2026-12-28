@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroField,
   RetroFieldContent,
@@ -25,10 +25,9 @@ import { ComponentDocLayout } from "../_components/component-doc-layout"
 const DESCRIPTION =
   "Composable form layout primitives: labels, descriptions, errors, fieldsets and group boxes with Mac OS 9 styling. Works with any form library."
 
-export const metadata: Metadata = {
-  title: "Field",
+export const metadata = componentMetadata("field", {
   description: DESCRIPTION,
-}
+})
 
 const USAGE = `
 <RetroFieldSet>

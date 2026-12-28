@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { componentMetadata } from "@/lib/docs-metadata"
 import {
   RetroCommand,
   RetroCommandInput,
@@ -11,11 +11,10 @@ import {
 } from "@/registry/new-york/ui/retro-command"
 import { ComponentDocLayout } from "../_components/component-doc-layout"
 
-export const metadata: Metadata = {
-  title: "Command",
+export const metadata = componentMetadata("command", {
   description:
     "A command palette and search interface with Mac OS 9 styling, keyboard navigation, and shortcuts.",
-}
+})
 
 export default function CommandPreview() {
   return (

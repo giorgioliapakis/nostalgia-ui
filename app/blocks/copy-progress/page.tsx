@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { blockMetadata } from "@/lib/docs-metadata"
 
 import { CopyProgressBlock } from "@/registry/new-york/blocks/copy-progress"
 import { BlockDocLayout } from "../_components/block-doc-layout"
@@ -7,16 +7,15 @@ import { CopyProgressDemo } from "./demo"
 const description =
   "The Finder “Copy” progress window: items remaining, the file being copied, a progress bar and Stop. Leave progress undefined for the indeterminate “Preparing to copy…” state."
 
-export const metadata: Metadata = {
-  title: "Copy Progress",
+export const metadata = blockMetadata("copy-progress", {
   description,
-}
+})
 
 export default function CopyProgressPage() {
   return (
     <BlockDocLayout
       name="copy-progress"
-      title="Copy Progress"
+      title="Mac OS 9 Copy Progress"
       description={description}
       exportName="CopyProgressBlock"
     >
