@@ -133,7 +133,7 @@ const retroItemMediaVariants = cva(
           "shadow-[inset_1px_1px_0_var(--os9-white),inset_-1px_-1px_0_var(--os9-gray-700)]",
           "[&_svg:not([class*='size-'])]:size-[16px]",
         ],
-        /** Framed thumbnail — square, black 1px frame. */
+        /** Framed thumbnail: square, black 1px frame. */
         image: [
           "size-[40px] overflow-hidden border border-os9-black bg-os9-white",
           "[&_img]:size-full [&_img]:object-cover",

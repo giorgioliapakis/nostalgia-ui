@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 /* ------------------------------------------------------------------ */
-/*  RetroEmpty — the "This folder is empty" state                      */
+/*  RetroEmpty: the "This folder is empty" state                       */
 /* ------------------------------------------------------------------ */
 
 const RetroEmpty = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
@@ -56,7 +56,7 @@ const retroEmptyMediaVariants = cva(
   {
     variants: {
       variant: {
-        /** Bare media — drop a 32px/48px RetroIcon straight in. */
+        /** Bare media: drop a 32px/48px RetroIcon straight in. */
         default: "bg-transparent",
         /** Icon sitting in a small raised tile, like a Finder icon well. */
         icon: [

@@ -42,7 +42,7 @@ export default function ChartPreview() {
       {/* Bar chart */}
       <section className="mb-8">
         <h2 className="os9-heading text-[14px] mb-4">
-          Bar Chart — Disk Usage by Folder
+          Bar Chart: Disk Usage by Folder
         </h2>
         <div className="w-[480px]">
           <RetroChartContainer config={chartConfig}>

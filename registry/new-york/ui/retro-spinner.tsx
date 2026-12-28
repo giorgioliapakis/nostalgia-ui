@@ -29,7 +29,7 @@ const sizePixels: Record<string, number> = {
 }
 
 /* ---------------------------------------------------------------------------
- * RetroSpinner — Mac OS 9 watch cursor
+ * RetroSpinner: Mac OS 9 watch cursor
  *
  * An animated wristwatch: circle face with hour marks at 12/3/6/9 and a
  * rotating second-hand line. Pure SVG + CSS animation.
@@ -141,7 +141,7 @@ const RetroSpinner = React.forwardRef<HTMLDivElement, RetroSpinnerProps>(
 RetroSpinner.displayName = "RetroSpinner"
 
 /* ---------------------------------------------------------------------------
- * RetroBeachBall — Mac OS 9 spinning wait cursor
+ * RetroBeachBall: Mac OS 9 spinning wait cursor
  *
  * A circle divided into colored segments (pinwheel style) that rotates
  * continuously using Tailwind's animate-spin.

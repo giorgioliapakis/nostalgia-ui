@@ -212,7 +212,7 @@ interface RetroAlertDialogBodyProps
   extends React.HTMLAttributes<HTMLDivElement> {
   /** Which OS9 alert icon to show: caution (default), stop, or note. */
   variant?: RetroAlertDialogVariant
-  /** Custom icon — overrides the variant icon. Pass `null` to hide it. */
+  /** Custom icon: overrides the variant icon. Pass `null` to hide it. */
   icon?: React.ReactNode
 }
 

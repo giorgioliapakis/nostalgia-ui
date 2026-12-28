@@ -58,7 +58,7 @@ interface CopyProgressBlockProps
   /** Name of the item currently being copied. */
   currentItem?: string
   /**
-   * Progress 0–100. Leave undefined (or set `preparing`) for the
+   * Progress 0-100. Leave undefined (or set `preparing`) for the
    * indeterminate "Preparing to copy…" state.
    */
   progress?: number

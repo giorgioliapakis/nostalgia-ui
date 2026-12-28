@@ -70,7 +70,7 @@ export default function TablePreview() {
         </h2>
 
         <RetroTable className="w-[600px]">
-          <RetroTableCaption>Macintosh HD &mdash; 6 items</RetroTableCaption>
+          <RetroTableCaption>Macintosh HD: 6 items</RetroTableCaption>
           <RetroTableHeader>
             <RetroTableRow>
               <RetroTableHead>Name</RetroTableHead>

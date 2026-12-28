@@ -60,7 +60,7 @@ export default function CardPreview() {
         <RetroCard className="w-[320px]">
           <RetroCardContent>
             <p className="text-[11px] font-[family-name:var(--font-sans)]">
-              A simple card with content only &mdash; no header or footer.
+              A simple card with content only, no header or footer.
               Useful for plain informational panels.
             </p>
           </RetroCardContent>

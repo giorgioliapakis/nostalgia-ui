@@ -25,35 +25,35 @@ export const metadata: Metadata = {
 const variants = [
   {
     name: "editorial",
-    description: "Apple Garamond, 24px — for hero text and large display",
+    description: "Apple Garamond, 24px, for hero text and large display",
   },
   {
     name: "headline",
-    description: "Charcoal, 12px, tracked — for section headings and titles",
+    description: "Charcoal, 12px, tracked, for section headings and titles",
   },
   {
     name: "smallHeadline",
-    description: "Charcoal, 10px, tracked — for smaller headings and labels",
+    description: "Charcoal, 10px, tracked, for smaller headings and labels",
   },
   {
     name: "body",
-    description: "Geneva, 10px — default body text",
+    description: "Geneva, 10px: default body text",
   },
   {
     name: "bodySmall",
-    description: "Geneva, 9px — fine print and secondary text",
+    description: "Geneva, 9px: fine print and secondary text",
   },
   {
     name: "bodyBold",
-    description: "Geneva, 9px, bold — emphasized body text",
+    description: "Geneva, 9px, bold: emphasized body text",
   },
   {
     name: "bodySlanted",
-    description: "Geneva, 9px, italic — quotes and special emphasis",
+    description: "Geneva, 9px, italic: quotes and special emphasis",
   },
   {
     name: "mono",
-    description: "Monaco, 10px — code, file paths, and technical content",
+    description: "Monaco, 10px: code, file paths, and technical content",
   },
 ] as const
 
@@ -200,7 +200,7 @@ export default function TypographyPreview() {
             the <RetroInlineCode>Shift</RetroInlineCode> key held down.
           </RetroP>
           <RetroBlockquote>
-            &ldquo;The best Mac OS ever.&rdquo; &mdash; the box it came in
+            &ldquo;The best Mac OS ever.&rdquo; (From the box it came in)
           </RetroBlockquote>
           <RetroH3 className="mt-6">Requirements</RetroH3>
           <RetroList>
@@ -215,7 +215,7 @@ export default function TypographyPreview() {
             <li>Follow the on-screen instructions</li>
           </RetroList>
           <RetroMuted className="mt-4">
-            © 1983–2001 Apple Computer, Inc. All rights reserved.
+            © 1983-2001 Apple Computer, Inc. All rights reserved.
           </RetroMuted>
         </article>
       </section>

@@ -37,9 +37,9 @@ export interface RetroAppSwitcherProps
   defaultActiveApp?: string
   /** Fired when the user picks an app from the list. */
   onActiveAppChange?: (id: string) => void
-  /** "Hide <App>" — receives the frontmost app id. */
+  /** "Hide <App>": receives the frontmost app id. */
   onHide?: (id: string) => void
-  /** "Hide Others" — receives the frontmost app id. */
+  /** "Hide Others": receives the frontmost app id. */
   onHideOthers?: (id: string) => void
   /** "Show All". */
   onShowAll?: () => void

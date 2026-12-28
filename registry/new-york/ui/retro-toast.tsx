@@ -49,7 +49,7 @@ type ToastActions = {
 type ToastContextValue = ToastActions & {
   /**
    * Snapshot of the current toasts (read at access time). Reading it does not
-   * subscribe the component to updates — use `useRetroToasts()` for that.
+   * subscribe the component to updates. Use `useRetroToasts()` for that.
    */
   readonly toasts: ToastEntry[]
 }

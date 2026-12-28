@@ -7,9 +7,9 @@ A shadcn-compatible component registry that recreates Mac OS 9 UI components as 
 **86 components + 13 blocks + `nostalgia-theme` built and working.**
 
 **Completed plans:**
-- `docs/plans/2026-03-28-001-feat-nostalgia-ui-registry-plan.md` — Phase 1 (11 components)
-- `docs/plans/2026-03-28-002-feat-nostalgia-ui-complete-suite-plan.md` — Phase 2 (29 more components)
-- `docs/plans/2026-03-28-003-feat-nostalgia-ui-master-completion-plan.md` — Phase 3 (19 more components + infrastructure)
+- `docs/plans/2026-03-28-001-feat-nostalgia-ui-registry-plan.md`: Phase 1 (11 components)
+- `docs/plans/2026-03-28-002-feat-nostalgia-ui-complete-suite-plan.md`: Phase 2 (29 more components)
+- `docs/plans/2026-03-28-003-feat-nostalgia-ui-master-completion-plan.md`: Phase 3 (19 more components + infrastructure)
 
 ## Quick Context
 
@@ -18,8 +18,8 @@ A shadcn-compatible component registry that recreates Mac OS 9 UI components as 
 - **Template:** Based on the official `shadcn-ui/registry-template`
 - **Components:** 86 (incl. an AI group sharing `registry/new-york/lib/retro-ai.ts` message types), prefixed with `retro-`, each with a doc page at `/components/<slug>` (nav data: `app/components/_components/nav-data.ts`)
 - **Blocks:** 13 `registry:block` items in `registry/new-york/blocks/<slug>.tsx`, doc pages at `/blocks/<slug>` (data: `app/blocks/_components/blocks-data.ts`)
-- **Theme:** `nostalgia-theme` (registry:theme) ships the `--os9-*` tokens and `os9-*` utilities; every component lists it in `registryDependencies`. There is no install-all item — `npx shadcn add https://nostalgia-ui.com/r` is invalid
-- **Styling:** Pure CSS (box-shadows, borders, gradients) — zero image assets
+- **Theme:** `nostalgia-theme` (registry:theme) ships the `--os9-*` tokens and `os9-*` utilities; every component lists it in `registryDependencies`. There is no install-all item: `npx shadcn add https://nostalgia-ui.com/r` is invalid
+- **Styling:** Pure CSS (box-shadows, borders, gradients), zero image assets
 
 ## To Resume Work
 
@@ -43,7 +43,7 @@ Params:
 
 ## Key Conventions
 
-- **Fonts:** components use `var(--os9-font-sans|heading|mono)`, never `var(--font-*)` — consumers' Tailwind only emits `--font-*` theme vars they use, so those resolve to nothing in installed projects
+- **Fonts:** components use `var(--os9-font-sans|heading|mono)`, never `var(--font-*)`: consumers' Tailwind only emits `--font-*` theme vars they use, so those resolve to nothing in installed projects
 - **Composition is `render`, never `asChild`:** `<RetroDialogTrigger render={<RetroButton />}>`. A Server Component can't pass `render={<ClientComponent />}`; such doc pages are `"use client"` with `metadata` in a sibling `layout.tsx`
 - **Popup parts guard UI SDK's reset** with `!` on box properties (see PATTERNS.md, "The popup reset")
 - **Shared motion** (flair, glide, blink, zoom rects) lives in `registry/new-york/lib/retro-motion.ts`, registry item `retro-motion`
@@ -54,7 +54,7 @@ Params:
 - Each component is a single `.tsx` file under `registry/new-york/ui/`
 - Never use Figma image asset URLs in components (they expire in 7 days)
 - `registry.json` is the source of truth for the registry build
-- Docs nav/sitemap data lives in `app/components/_components/nav-data.ts` — add an entry there for every new `app/components/<slug>/page.tsx`
+- Docs nav/sitemap data lives in `app/components/_components/nav-data.ts`. Add an entry there for every new `app/components/<slug>/page.tsx`
 - Server-component doc pages export `metadata` (title = nav name); pages with state/handlers stay `"use client"`
 - No border-radius anywhere (OS9 = square corners, except Balloon Help tooltips)
 - Hover highlights: azul (#333399) for menu items, lavender (#ccccff) for generic items

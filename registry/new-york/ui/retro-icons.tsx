@@ -72,7 +72,7 @@ function IconShell(
 const Shell = React.forwardRef(IconShell)
 
 /* ---------------------------------------------------------------------------
- * 1. RetroIconFolder — Classic manila folder
+ * 1. RetroIconFolder: Classic manila folder
  * -------------------------------------------------------------------------*/
 
 function RetroIconFolderInner(
@@ -99,7 +99,7 @@ const RetroIconFolder = React.forwardRef(RetroIconFolderInner)
 RetroIconFolder.displayName = "RetroIconFolder"
 
 /* ---------------------------------------------------------------------------
- * 2. RetroIconDocument — Page with dog-ear corner fold
+ * 2. RetroIconDocument: Page with dog-ear corner fold
  * -------------------------------------------------------------------------*/
 
 function RetroIconDocumentInner(
@@ -131,7 +131,7 @@ const RetroIconDocument = React.forwardRef(RetroIconDocumentInner)
 RetroIconDocument.displayName = "RetroIconDocument"
 
 /* ---------------------------------------------------------------------------
- * 3. RetroIconTrash — Trash can with lid and body ribs
+ * 3. RetroIconTrash: Trash can with lid and body ribs
  * -------------------------------------------------------------------------*/
 
 function RetroIconTrashInner(
@@ -164,7 +164,7 @@ const RetroIconTrash = React.forwardRef(RetroIconTrashInner)
 RetroIconTrash.displayName = "RetroIconTrash"
 
 /* ---------------------------------------------------------------------------
- * 4. RetroIconHardDrive — Drive enclosure with LED and vent
+ * 4. RetroIconHardDrive: Drive enclosure with LED and vent
  * -------------------------------------------------------------------------*/
 
 function RetroIconHardDriveInner(
@@ -195,7 +195,7 @@ const RetroIconHardDrive = React.forwardRef(RetroIconHardDriveInner)
 RetroIconHardDrive.displayName = "RetroIconHardDrive"
 
 /* ---------------------------------------------------------------------------
- * 5. RetroIconFloppy — 3.5" floppy disk
+ * 5. RetroIconFloppy: 3.5" floppy disk
  * -------------------------------------------------------------------------*/
 
 function RetroIconFloppyInner(
@@ -224,7 +224,7 @@ const RetroIconFloppy = React.forwardRef(RetroIconFloppyInner)
 RetroIconFloppy.displayName = "RetroIconFloppy"
 
 /* ---------------------------------------------------------------------------
- * 6. RetroIconApplication — Diamond (rotated square) app icon
+ * 6. RetroIconApplication: Diamond (rotated square) app icon
  * -------------------------------------------------------------------------*/
 
 function RetroIconApplicationInner(
@@ -245,7 +245,7 @@ function RetroIconApplicationInner(
       <path d="M16 5L5 16" stroke="#ffffff" strokeWidth="1" />
       {/* Bottom-right shadow */}
       <path d="M16 27L27 16" stroke="#999999" strokeWidth="1" />
-      {/* Center "A" letter hint — small square inside */}
+      {/* Center "A" letter hint: small square inside */}
       <rect x="12" y="12" width="8" height="8" fill="none" stroke="#333399" strokeWidth="1" />
       <line x1="14" y1="14" x2="18" y2="14" stroke="#333399" strokeWidth="1" />
     </Shell>
@@ -256,7 +256,7 @@ const RetroIconApplication = React.forwardRef(RetroIconApplicationInner)
 RetroIconApplication.displayName = "RetroIconApplication"
 
 /* ---------------------------------------------------------------------------
- * 7. RetroIconAlert — Yellow triangle with exclamation mark
+ * 7. RetroIconAlert: Yellow triangle with exclamation mark
  * -------------------------------------------------------------------------*/
 
 function RetroIconAlertInner(
@@ -285,7 +285,7 @@ const RetroIconAlert = React.forwardRef(RetroIconAlertInner)
 RetroIconAlert.displayName = "RetroIconAlert"
 
 /* ---------------------------------------------------------------------------
- * 8. RetroIconInfo — Blue circle with "i"
+ * 8. RetroIconInfo: Blue circle with "i"
  * -------------------------------------------------------------------------*/
 
 function RetroIconInfoInner(
@@ -313,7 +313,7 @@ const RetroIconInfo = React.forwardRef(RetroIconInfoInner)
 RetroIconInfo.displayName = "RetroIconInfo"
 
 /* ---------------------------------------------------------------------------
- * 9. RetroIconQuestion — Blue circle with "?"
+ * 9. RetroIconQuestion: Blue circle with "?"
  * -------------------------------------------------------------------------*/
 
 function RetroIconQuestionInner(
@@ -344,7 +344,7 @@ const RetroIconQuestion = React.forwardRef(RetroIconQuestionInner)
 RetroIconQuestion.displayName = "RetroIconQuestion"
 
 /* ---------------------------------------------------------------------------
- * 10. RetroIconStop — Red octagon with raised hand
+ * 10. RetroIconStop: Red octagon with raised hand
  * -------------------------------------------------------------------------*/
 
 function RetroIconStopInner(
@@ -361,7 +361,7 @@ function RetroIconStopInner(
         strokeWidth="1"
         strokeLinejoin="round"
       />
-      {/* Hand — simplified open palm */}
+      {/* Hand: simplified open palm */}
       {/* Palm */}
       <rect x="12" y="14" width="8" height="10" rx="0" fill="#ffffff" />
       {/* Fingers */}
@@ -378,7 +378,7 @@ const RetroIconStop = React.forwardRef(RetroIconStopInner)
 RetroIconStop.displayName = "RetroIconStop"
 
 /* ---------------------------------------------------------------------------
- * 11. RetroIconNetwork — Two connected computers
+ * 11. RetroIconNetwork: Two connected computers
  * -------------------------------------------------------------------------*/
 
 function RetroIconNetworkInner(
@@ -423,7 +423,7 @@ const RetroIconNetwork = React.forwardRef(RetroIconNetworkInner)
 RetroIconNetwork.displayName = "RetroIconNetwork"
 
 /* ---------------------------------------------------------------------------
- * 12. RetroIconPrinter — Printer with paper output
+ * 12. RetroIconPrinter: Printer with paper output
  * -------------------------------------------------------------------------*/
 
 function RetroIconPrinterInner(
@@ -463,7 +463,7 @@ const RetroIconPrinter = React.forwardRef(RetroIconPrinterInner)
 RetroIconPrinter.displayName = "RetroIconPrinter"
 
 /* ---------------------------------------------------------------------------
- * 13. RetroIconSearch — Magnifying glass
+ * 13. RetroIconSearch: Magnifying glass
  * -------------------------------------------------------------------------*/
 
 function RetroIconSearchInner(
@@ -488,7 +488,7 @@ const RetroIconSearch = React.forwardRef(RetroIconSearchInner)
 RetroIconSearch.displayName = "RetroIconSearch"
 
 /* ---------------------------------------------------------------------------
- * 14. RetroIconPreferences — Control panel sliders
+ * 14. RetroIconPreferences: Control panel sliders
  * -------------------------------------------------------------------------*/
 
 function RetroIconPreferencesInner(
@@ -528,7 +528,7 @@ const RetroIconPreferences = React.forwardRef(RetroIconPreferencesInner)
 RetroIconPreferences.displayName = "RetroIconPreferences"
 
 /* ---------------------------------------------------------------------------
- * 15-16. RetroIconHappyMac / RetroIconSadMac — compact Macintosh faces
+ * 15-16. RetroIconHappyMac / RetroIconSadMac: compact Macintosh faces
  * -------------------------------------------------------------------------*/
 
 /** Shared compact-Mac case; the face is drawn on top by each icon. */
@@ -609,7 +609,7 @@ const RetroIconSadMac = React.forwardRef<SVGSVGElement, RetroIconProps>(
 RetroIconSadMac.displayName = "RetroIconSadMac"
 
 /* ---------------------------------------------------------------------------
- * 17. RetroIconBomb — the system error bomb with lit fuse
+ * 17. RetroIconBomb: the system error bomb with lit fuse
  * -------------------------------------------------------------------------*/
 
 const RetroIconBomb = React.forwardRef<SVGSVGElement, RetroIconProps>(
@@ -649,7 +649,7 @@ const RetroIconBomb = React.forwardRef<SVGSVGElement, RetroIconProps>(
 RetroIconBomb.displayName = "RetroIconBomb"
 
 /* ---------------------------------------------------------------------------
- * 18. RetroIconUser — Head and shoulders (Multiple Users)
+ * 18. RetroIconUser: Head and shoulders (Multiple Users)
  * -------------------------------------------------------------------------*/
 
 const RetroIconUser = React.forwardRef<SVGSVGElement, RetroIconProps>(
@@ -680,7 +680,7 @@ const RetroIconUser = React.forwardRef<SVGSVGElement, RetroIconProps>(
 RetroIconUser.displayName = "RetroIconUser"
 
 /* ---------------------------------------------------------------------------
- * 19. RetroIconMemory — RAM module (DIMM)
+ * 19. RetroIconMemory: RAM module (DIMM)
  * -------------------------------------------------------------------------*/
 
 const RetroIconMemory = React.forwardRef<SVGSVGElement, RetroIconProps>(
@@ -705,7 +705,7 @@ const RetroIconMemory = React.forwardRef<SVGSVGElement, RetroIconProps>(
 RetroIconMemory.displayName = "RetroIconMemory"
 
 /* ---------------------------------------------------------------------------
- * 20. RetroIconFinder — Two-tone smiling Finder face (Mac OS logo)
+ * 20. RetroIconFinder: Two-tone smiling Finder face (Mac OS logo)
  * -------------------------------------------------------------------------*/
 
 const RetroIconFinder = React.forwardRef<SVGSVGElement, RetroIconProps>(
@@ -732,7 +732,7 @@ const RetroIconFinder = React.forwardRef<SVGSVGElement, RetroIconProps>(
 RetroIconFinder.displayName = "RetroIconFinder"
 
 /* ---------------------------------------------------------------------------
- * 21. RetroIconExtension — System extension puzzle piece
+ * 21. RetroIconExtension: System extension puzzle piece
  * -------------------------------------------------------------------------*/
 
 const RetroIconExtension = React.forwardRef<SVGSVGElement, RetroIconProps>(

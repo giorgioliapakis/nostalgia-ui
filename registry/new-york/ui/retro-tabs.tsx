@@ -22,7 +22,7 @@ import { cva } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 /* ------------------------------------------------------------------ */
-/*  Context – shares the "size" prop across subcomponents              */
+/*  Context: shares the "size" prop across subcomponents               */
 /* ------------------------------------------------------------------ */
 
 type RetroTabsSize = "lg" | "sm"

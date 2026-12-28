@@ -10,29 +10,29 @@ origin: docs/plans/2026-03-28-001-feat-nostalgia-ui-registry-plan.md
 
 ## Overview
 
-Expand nostalgia-ui from 11 components to a comprehensive ~30+ component design system. This covers all remaining Figma kit components AND standard shadcn components restyled to fit the Mac OS 9 visual language. The goal is parity with the shadcn component catalog — every commonly-used shadcn component should have a nostalgia-ui equivalent.
+Expand nostalgia-ui from 11 components to a comprehensive ~30+ component design system. This covers all remaining Figma kit components AND standard shadcn components restyled to fit the Mac OS 9 visual language. The goal is parity with the shadcn component catalog: every commonly-used shadcn component should have a nostalgia-ui equivalent.
 
 ## Problem Frame
 
-Phase 1 established the foundation (design tokens, CSS utilities, registry infrastructure) and 11 core components. But a usable design system needs more — scrollbars, dialogs, tooltips, tables, context menus, labels, textareas, separators, and more. Users who adopt nostalgia-ui shouldn't need to fall back to unstyled shadcn components for common patterns.
+Phase 1 established the foundation (design tokens, CSS utilities, registry infrastructure) and 11 core components. But a usable design system needs more: scrollbars, dialogs, tooltips, tables, context menus, labels, textareas, separators, and more. Users who adopt nostalgia-ui shouldn't need to fall back to unstyled shadcn components for common patterns.
 
 ## Requirements Trace
 
-- R1. **Figma coverage** — Build every remaining component from the Mac OS 9 Figma kit
-- R2. **shadcn parity** — Restyle standard shadcn components to fit OS9 seamlessly
-- R3. **Consistent design language** — All new components use the same `--os9-*` tokens, `os9-raised`/`os9-inset`/`os9-window` utilities, and `cva`/`forwardRef`/`cn` patterns from Phase 1
-- R4. **Registry completeness** — Every component is a `registry:ui` item in `registry.json` with correct dependencies
-- R5. **Preview pages** — Every component has a preview page at `/preview/{name}`
+- R1. **Figma coverage**: Build every remaining component from the Mac OS 9 Figma kit
+- R2. **shadcn parity**: Restyle standard shadcn components to fit OS9 seamlessly
+- R3. **Consistent design language**: All new components use the same `--os9-*` tokens, `os9-raised`/`os9-inset`/`os9-window` utilities, and `cva`/`forwardRef`/`cn` patterns from Phase 1
+- R4. **Registry completeness**: Every component is a `registry:ui` item in `registry.json` with correct dependencies
+- R5. **Preview pages**: Every component has a preview page at `/preview/{name}`
 
 ## Scope Boundaries
 
 - **In scope:** All components listed below, preview pages, registry items
-- **Not in scope:** Calendar, Date Picker, Chart, Carousel, Form (React Hook Form), Command palette, Resizable panels, Sidebar — these are complex composed patterns better left for a Phase 3
-- **Not in scope:** Input OTP, Sonner (toast library), Drawer (Vaul) — these have hard third-party dependencies that don't match OS9
+- **Not in scope:** Calendar, Date Picker, Chart, Carousel, Form (React Hook Form), Command palette, Resizable panels, Sidebar: these are complex composed patterns better left for a Phase 3
+- **Not in scope:** Input OTP, Sonner (toast library), Drawer (Vaul): these have hard third-party dependencies that don't match OS9
 
 ## Context & Research
 
-### Existing Components (Phase 1 — already built)
+### Existing Components (Phase 1: already built)
 
 1. retro-button
 2. retro-checkbox
@@ -54,10 +54,10 @@ Phase 1 established the foundation (design tokens, CSS utilities, registry infra
 | Dropdown Menu | `69:105642` | Default menu: `53:50342`, Small menu: `56:136918` | Context/right-click menu with items, separators, sub-menus, icons, shortcuts |
 | List Items | `68:130074` | Menu items: `49:36950`, List items: `51:22274`, Control strip items: `56:60150` | Checked, dropdown, single, shortcut types; default/hover/disabled; with/without icons and separators |
 | Column List Header | `69:115439` | Header atom: `63:98079` | Sortable column headers with left/right align, first column, icon, reorder arrows |
-| Folder List | `69:117834` | — | Tree view / hierarchical list with expand/collapse |
-| Folder Tag | `69:117027` | — | Folder label/badge elements |
+| Folder List | `69:117834` | - | Tree view / hierarchical list with expand/collapse |
+| Folder Tag | `69:117027` | - | Folder label/badge elements |
 | Navigation Button | `69:116209` | Atom: `63:118140` | 16x16px directional buttons (left/right/up/down) with default/active/disabled |
-| Control Strip | `68:120833` | — | System control strip (volume, screen, etc.) |
+| Control Strip | `68:120833` | - | System control strip (volume, screen, etc.) |
 | Chevron | `68:122573` | Atom: `60:67765`, Dropdown: `60:68188` | 8x8px directional arrows (up/down/left/right), default and purple variants |
 
 ### shadcn Components to Restyle for OS9
@@ -69,9 +69,9 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
 | **Label** | `@radix-ui/react-label` | Geneva 10pt, pairs with inputs/checkboxes |
 | **Textarea** | native | Multi-line retro-input with os9-inset bevel |
 | **Separator** | `@radix-ui/react-separator` | 1px line with bevel highlight (dark + light line pair) |
-| **Dialog** | `@radix-ui/react-dialog` | OS9 alert box — window frame with title bar, icon area, buttons |
+| **Dialog** | `@radix-ui/react-dialog` | OS9 alert box: window frame with title bar, icon area, buttons |
 | **Alert Dialog** | `@radix-ui/react-alert-dialog` | OS9 system alert with caution icon, message, OK/Cancel buttons |
-| **Tooltip** | `@radix-ui/react-tooltip` | OS9 "Balloon Help" — yellow rounded tooltip with black border |
+| **Tooltip** | `@radix-ui/react-tooltip` | OS9 "Balloon Help": yellow rounded tooltip with black border |
 | **Popover** | `@radix-ui/react-popover` | OS9 popup panel with window shadow |
 | **Context Menu** | `@radix-ui/react-context-menu` | Right-click menu using list item styling from Figma |
 | **Dropdown Menu** | `@radix-ui/react-dropdown-menu` | Click-triggered menu using list item styling from Figma |
@@ -96,11 +96,11 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
 
 ## Key Technical Decisions
 
-- **Same patterns as Phase 1** — every component uses `cva`, `forwardRef`, `cn()`, `--os9-*` tokens
-- **Figma-first for kit components** — fetch from Figma MCP, study screenshot, translate to CSS
-- **Design-inference for non-Figma components** — apply the established OS9 visual language (raised bevel, inset bevel, window shadow, azul highlight, Charcoal/Geneva fonts) consistently
-- **Prioritize by usage frequency** — high-use components (Label, Textarea, Dialog, Tooltip, Table) come first
-- **Skip extreme complexity** — Calendar, Command palette, Data Table (TanStack), Sidebar are Phase 3
+- **Same patterns as Phase 1**: every component uses `cva`, `forwardRef`, `cn()`, `--os9-*` tokens
+- **Figma-first for kit components**: fetch from Figma MCP, study screenshot, translate to CSS
+- **Design-inference for non-Figma components**: apply the established OS9 visual language (raised bevel, inset bevel, window shadow, azul highlight, Charcoal/Geneva fonts) consistently
+- **Prioritize by usage frequency**: high-use components (Label, Textarea, Dialog, Tooltip, Table) come first
+- **Skip extreme complexity**: Calendar, Command palette, Data Table (TanStack), Sidebar are Phase 3
 
 ## Implementation Units
 
@@ -112,7 +112,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Radix:** `@radix-ui/react-label`
   **Files:** Create `registry/new-york/ui/retro-label.tsx`, `app/preview/label/page.tsx`
   **Approach:** Geneva 10pt, `--os9-black` text, cursor pointer, disabled state grayed. Pairs with checkbox/radio/input.
-  **Figma:** Not in kit — infer from existing text styles.
+  **Figma:** Not in kit: infer from existing text styles.
 
 - [x] **Unit 16: retro-textarea**
 
@@ -120,7 +120,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Radix:** None (native `<textarea>`)
   **Files:** Create `registry/new-york/ui/retro-textarea.tsx`, `app/preview/textarea/page.tsx`
   **Approach:** Same styling as retro-input (inset bevel, focus ring, sizes) but multi-line. Min-height, resize handle.
-  **Figma:** Not in kit — extend retro-input pattern.
+  **Figma:** Not in kit: extend retro-input pattern.
 
 - [x] **Unit 17: retro-separator**
 
@@ -128,7 +128,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Radix:** `@radix-ui/react-separator`
   **Files:** Create `registry/new-york/ui/retro-separator.tsx`, `app/preview/separator/page.tsx`
   **Approach:** 2px total: top 1px `--os9-gray-700`, bottom 1px `--os9-white` for classic beveled line. Horizontal and vertical orientations.
-  **Figma:** The separator is visible in List Items (`69:110389`) — a 2px beveled horizontal rule.
+  **Figma:** The separator is visible in List Items (`69:110389`): a 2px beveled horizontal rule.
 
 - [x] **Unit 18: retro-badge**
 
@@ -153,7 +153,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Goal:** Modal dialog with OS9 window chrome.
   **Radix:** `@radix-ui/react-dialog`
   **Files:** Create `registry/new-york/ui/retro-dialog.tsx`, `app/preview/dialog/page.tsx`
-  **Approach:** OS9 alert-style dialog — renders as a retro-window with title bar, centered on screen, dimmed backdrop. DialogContent gets window shadow, DialogTitle uses heading font, DialogFooter has button row. `registryDependencies: ["retro-button"]`.
+  **Approach:** OS9 alert-style dialog: renders as a retro-window with title bar, centered on screen, dimmed backdrop. DialogContent gets window shadow, DialogTitle uses heading font, DialogFooter has button row. `registryDependencies: ["retro-button"]`.
   **Figma:** Infer from Window (`69:130300`) chrome patterns.
 
 - [x] **Unit 21: retro-alert-dialog**
@@ -170,7 +170,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Radix:** `@radix-ui/react-tooltip`
   **Files:** Create `registry/new-york/ui/retro-tooltip.tsx`, `app/preview/tooltip/page.tsx`
   **Approach:** Classic OS9 balloon help: yellow (`#ffffcc`) background, 1px black border, rounded corners (yes, OS9 balloon help was rounded!), small tail/arrow. Geneva 10pt text.
-  **Figma:** Not in kit — this is a well-known OS9 pattern.
+  **Figma:** Not in kit: this is a well-known OS9 pattern.
 
 - [x] **Unit 23: retro-popover**
 
@@ -204,11 +204,11 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Radix:** `@radix-ui/react-context-menu`
   **Files:** Create `registry/new-york/ui/retro-context-menu.tsx`, `app/preview/context-menu/page.tsx`
   **Approach:** White bg, 1px black border, `2px 2px 0` drop shadow. Items 18px tall, Charcoal 12pt. Hover: azul bg + white text. Separators: 2px bevel line. Sub-menus with right chevron. Keyboard shortcuts right-aligned in gray.
-  **Figma:** Dropdown Menu (`69:105642`) — the list item styling at `51:22274` applies directly. Items have checked/dropdown/single/shortcut types.
+  **Figma:** Dropdown Menu (`69:105642`): the list item styling at `51:22274` applies directly. Items have checked/dropdown/single/shortcut types.
 
 - [x] **Unit 27: retro-dropdown-menu**
 
-  **Goal:** Click-triggered dropdown menu (different from Select — more flexible).
+  **Goal:** Click-triggered dropdown menu (different from Select: more flexible).
   **Radix:** `@radix-ui/react-dropdown-menu`
   **Files:** Create `registry/new-york/ui/retro-dropdown-menu.tsx`, `app/preview/dropdown-menu/page.tsx`
   **Approach:** Same visual styling as context-menu but triggered by button click. Supports checkboxes, radio items, sub-menus.
@@ -253,7 +253,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Goal:** Data table with OS9 column headers and list rows.
   **Radix:** None (native HTML table)
   **Files:** Create `registry/new-york/ui/retro-table.tsx`, `app/preview/table/page.tsx`
-  **Approach:** Column List Header (`69:115439`) for `<th>` — raised bevel cells with sort arrows. List Items (`68:130074`) for `<td>` — 18px rows, hover highlights with azul, alternating subtle bg. Table, TableHeader, TableBody, TableRow, TableHead, TableCell subcomponents.
+  **Approach:** Column List Header (`69:115439`) for `<th>`: raised bevel cells with sort arrows. List Items (`68:130074`) for `<td>`; 18px rows, hover highlights with azul, alternating subtle bg. Table, TableHeader, TableBody, TableRow, TableHead, TableCell subcomponents.
   **Figma:** Column List Header + List Items combined.
 
 - [x] **Unit 33: retro-chevron**
@@ -295,7 +295,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Goal:** On/off toggle switch.
   **Radix:** `@radix-ui/react-switch`
   **Files:** Create `registry/new-york/ui/retro-switch.tsx`, `app/preview/switch/page.tsx`
-  **Approach:** OS9 didn't have modern switches — interpret as a small rectangular track (inset bevel) with a sliding rectangular thumb (raised bevel), similar to the slider but binary. Or: two adjacent labeled buttons ("On" / "Off") where the active one is pressed.
+  **Approach:** OS9 didn't have modern switches: interpret as a small rectangular track (inset bevel) with a sliding rectangular thumb (raised bevel), similar to the slider but binary. Or: two adjacent labeled buttons ("On" / "Off") where the active one is pressed.
   **Figma:** Infer from Slider thumb + Checkbox patterns.
 
 - [x] **Unit 38: retro-accordion**
@@ -345,7 +345,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
   **Goal:** Temporary notification message.
   **Radix:** None (custom implementation or lightweight)
   **Files:** Create `registry/new-york/ui/retro-toast.tsx`, `app/preview/toast/page.tsx`
-  **Approach:** OS9 notification panel — small window-styled toast with title bar and message, auto-dismisses. Appears bottom-right. Uses window shadow + title bar stripe.
+  **Approach:** OS9 notification panel: small window-styled toast with title bar and message, auto-dismisses. Appears bottom-right. Uses window shadow + title bar stripe.
   **Figma:** Infer from Window chrome at small scale.
 
 ### Phase G: Finalization
@@ -368,10 +368,10 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
 | Dropdown Menu | `69:105642` | Default: `53:50342`, Small: `56:136918`, Example Apple: `69:109928` |
 | List Items | `68:130074` | Menu items: `49:36950`, List atom: `51:22274`, Control strip: `56:60150`, Separator: `69:110389` |
 | Column List Header | `69:115439` | Atom: `63:98079` (left-aligned), `63:98081` (right-aligned), `63:98116` (first column), `63:98173` (icon) |
-| Folder List | `69:117834` | — |
-| Folder Tag | `69:117027` | — |
+| Folder List | `69:117834` | - |
+| Folder Tag | `69:117027` | - |
 | Navigation Button | `69:116209` | Atom: `63:118140` with 4 directions x 3 states |
-| Control Strip | `68:120833` | — |
+| Control Strip | `68:120833` | - |
 | Chevron | `68:122573` | Atom: `60:67765` (16 variants: 4 directions x 2 states x 2 types) |
 | Halftone Textures | `73:914` | For skeleton loading pattern reference |
 
@@ -388,7 +388,7 @@ These don't exist in the Figma kit but are standard shadcn components that shoul
 | Phase D: Figma Kit | 4 | scrollbar, table, chevron, nav-button |
 | Phase E: Interactive | 5 | toggle, toggle-group, switch, accordion, collapsible |
 | Phase F: Feedback | 4 | alert, skeleton, avatar, toast |
-| Phase G: Finalize | — | registry rebuild + docs |
+| Phase G: Finalize | - | registry rebuild + docs |
 | **Total** | **~40** | |
 
 ### Dependency Graph
@@ -417,7 +417,7 @@ Depends on existing Phase 1 components:
 
 ### Recommended Execution Order
 
-**Batch 1 (18 independent components — all parallelizable):**
+**Batch 1 (18 independent components: all parallelizable):**
 Units 15-19 (label, textarea, separator, badge, card), Unit 22 (tooltip), Unit 23 (popover), Unit 25 (hover-card), Unit 33 (chevron), Unit 34 (nav-button), Unit 35 (toggle), Unit 37 (switch), Unit 40 (alert), Unit 41 (skeleton), Unit 42 (avatar), Unit 43 (toast), Unit 29 (breadcrumb), Unit 30 (pagination)
 
 **Batch 2 (depends on Batch 1):**
@@ -431,13 +431,13 @@ Units 44-45
 
 ### Per-Component Workflow
 
-Same as Phase 1 — see the Execution Guide in the Phase 1 plan. For Figma-sourced components, fetch from MCP. For inferred components, apply the established OS9 design language using the existing CSS utilities and tokens.
+Same as Phase 1: see the Execution Guide in the Phase 1 plan. For Figma-sourced components, fetch from MCP. For inferred components, apply the established OS9 design language using the existing CSS utilities and tokens.
 
 ## Risks & Dependencies
 
-- **Scrollbar complexity** — Custom scrollbar styling is notoriously tricky cross-browser. Radix ScrollArea helps but the visual thumb/track may need extra CSS.
-- **Toast without Sonner** — We're building a custom toast rather than using Sonner, since Sonner's styling doesn't match OS9. This is more work but gives us full control.
-- **Volume of components** — 29 new components is a lot. Parallelizing via subagents (as in Phase 1) makes this tractable.
+- **Scrollbar complexity**: Custom scrollbar styling is notoriously tricky cross-browser. Radix ScrollArea helps but the visual thumb/track may need extra CSS.
+- **Toast without Sonner**: We're building a custom toast rather than using Sonner, since Sonner's styling doesn't match OS9. This is more work but gives us full control.
+- **Volume of components**: 29 new components is a lot. Parallelizing via subagents (as in Phase 1) makes this tractable.
 
 ## Sources & References
 

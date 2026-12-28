@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 /* ------------------------------------------------------------------ */
-/*  RetroKbd — a single raised keycap                                  */
+/*  RetroKbd: a single raised keycap                                   */
 /* ------------------------------------------------------------------ */
 
 const retroKbdVariants = cva(
@@ -51,7 +51,7 @@ const RetroKbd = React.forwardRef<HTMLElement, RetroKbdProps>(
 RetroKbd.displayName = "RetroKbd"
 
 /* ------------------------------------------------------------------ */
-/*  RetroKbdGroup — a chord of keycaps                                 */
+/*  RetroKbdGroup: a chord of keycaps                                  */
 /* ------------------------------------------------------------------ */
 
 const RetroKbdGroup = React.forwardRef<HTMLElement, React.ComponentProps<"kbd">>(

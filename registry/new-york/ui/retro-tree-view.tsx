@@ -154,7 +154,7 @@ function sortTree(
     .sort((a, b) => {
       const va = getValue(a)
       const vb = getValue(b)
-      // Empty values ("—") always sink to the bottom, like Finder.
+      // Empty values ("-") always sink to the bottom, like Finder.
       if (va == null || vb == null) return compareValues(va, vb)
       return factor * compareValues(va, vb)
     })
@@ -437,7 +437,7 @@ function RetroTreeView({
                         {col.render
                           ? col.render(node)
                           : node[col.key] == null
-                            ? "—"
+                            ? "-"
                             : String(node[col.key])}
                       </span>
                     )}

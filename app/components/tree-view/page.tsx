@@ -63,14 +63,14 @@ function formatSize(node: TreeNode) {
     ? node.size >= 1000
       ? `${(node.size / 1000).toFixed(1)} MB`
       : `${node.size}K`
-    : "—"
+    : "-"
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 /** Deterministic formatter (no locale / timezone → no hydration mismatch). */
 function formatDate(node: TreeNode) {
-  if (typeof node.modified !== "string") return "—"
+  if (typeof node.modified !== "string") return "-"
   const [y, m, d] = node.modified.split("-").map(Number)
   return `${MONTHS[m - 1]} ${d}, ${y}`
 }

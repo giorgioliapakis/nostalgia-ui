@@ -48,7 +48,7 @@ export default function CalendarPreview() {
         />
         <p className="text-os9-gray-700 text-[9px] mt-2">
           {range?.from && range.to
-            ? `${range.from.toLocaleDateString()} – ${range.to.toLocaleDateString()}`
+            ? `${range.from.toLocaleDateString()} to ${range.to.toLocaleDateString()}`
             : "Pick a start, then an end"}
         </p>
       </section>

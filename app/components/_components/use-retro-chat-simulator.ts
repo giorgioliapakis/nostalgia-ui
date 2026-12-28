@@ -30,7 +30,7 @@ interface Options {
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 const between = (a: number, b: number) => a + Math.random() * (b - a)
 
-/** Lumpy chunks, like a network stream: 2–28 characters at a time. */
+/** Lumpy chunks, like a network stream: 2-28 characters at a time. */
 function chunk(text: string) {
   const out: string[] = []
   let i = 0

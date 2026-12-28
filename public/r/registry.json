@@ -883,7 +883,7 @@
       "name": "retro-typography",
       "type": "registry:ui",
       "title": "RetroText",
-      "description": "Mac OS 9 typography: RetroText variants plus semantic RetroH1–H4, RetroP, RetroLead, RetroBlockquote, RetroList, RetroInlineCode, RetroLarge, RetroSmall and RetroMuted.",
+      "description": "Mac OS 9 typography: RetroText variants plus semantic RetroH1-H4, RetroP, RetroLead, RetroBlockquote, RetroList, RetroInlineCode, RetroLarge, RetroSmall and RetroMuted.",
       "dependencies": [
         "class-variance-authority"
       ],

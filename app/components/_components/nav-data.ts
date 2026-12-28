@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/*  Component navigation data — single source of truth for the         */
+/*  Component navigation data: single source of truth for the          */
 /*  sidebar, overview page, /components/all index, and sitemap.        */
 /*  Every entry must have a matching app/components/<slug>/page.tsx.   */
 /* ------------------------------------------------------------------ */

@@ -45,7 +45,7 @@ RetroPlacard.displayName = "RetroPlacard"
 interface RetroPlacardButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /**
-   * Draws the pop-up arrow at the right edge. Defaults to true — a
+   * Draws the pop-up arrow at the right edge. Defaults to true, since a
    * placard button is almost always a pop-up (zoom level, page, etc.).
    */
   popup?: boolean

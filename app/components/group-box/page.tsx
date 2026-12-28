@@ -69,7 +69,7 @@ export default function GroupBoxPage() {
             </div>
           </RetroGroupBox>
           <RetroGroupBox className="w-[160px]">
-            <p className="text-[10px]">Untitled group box — no title interrupts the frame.</p>
+            <p className="text-[10px]">Untitled group box: no title interrupts the frame.</p>
           </RetroGroupBox>
         </div>
       </section>

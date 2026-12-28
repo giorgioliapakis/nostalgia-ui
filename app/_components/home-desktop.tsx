@@ -723,7 +723,7 @@ function DesktopInner() {
                         <RetroButton variant="primary" onClick={copyCmd}>Copy Command</RetroButton>
                         <RetroButton variant="default" render={<Link href="/components" />}>All Components</RetroButton>
                       </div>
-                      <p className="font-[family-name:var(--font-sans)] text-[9px] text-os9-gray-700">Works with your existing shadcn setup. Any of {TOTAL_COMPONENTS} components&mdash;one command each.</p>
+                      <p className="font-[family-name:var(--font-sans)] text-[9px] text-os9-gray-700">Works with your existing shadcn setup. Any of {TOTAL_COMPONENTS} components, one command each.</p>
                     </div>
                   )}
                 </RetroWindow>
@@ -847,7 +847,7 @@ function DesktopInner() {
             <RetroIcon name="application" />
             <div className="text-center">
               <p className="font-[family-name:var(--font-heading)] text-[14px] tracking-[0.42px] text-os9-black">nostalgia-ui</p>
-              <RetroDialogDescription className="mt-[4px]">Version 1.0 &mdash; {TOTAL_COMPONENTS} Components</RetroDialogDescription>
+              <RetroDialogDescription className="mt-[4px]">Version 1.0, {TOTAL_COMPONENTS} Components</RetroDialogDescription>
             </div>
             <p className="font-[family-name:var(--font-sans)] text-[10px] leading-[1.5] text-os9-black text-center">
               Mac OS 9 UI components for React. Built with Tailwind CSS, UI SDK, and zero image assets. shadcn-compatible.
