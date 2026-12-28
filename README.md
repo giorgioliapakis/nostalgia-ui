@@ -70,3 +70,7 @@ Components live in `registry/new-york/ui/` and blocks in `registry/new-york/bloc
 ## Attribution
 
 Visual design based on the [Mac OS 9 UI Kit](https://www.figma.com/community/file/966779730364082883) by [Michael Feeney](https://www.figma.com/@feeneymichael), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## License
+
+[MIT](LICENSE)
